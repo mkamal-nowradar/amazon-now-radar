@@ -11,17 +11,21 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  CARREFOUR_TELEGRAM_TOKEN: ${{ secrets.CARREFOUR_TELEGRAM_TOKEN }}
-  CARREFOUR_CHAT_ID: ${{ secrets.NOW_CHAT_ID }}
   MIN_DISCOUNT_PERCENT: "30"
   HEADED: "1"
-  MAX_RUN_SECONDS: "780"
+  MAX_RUN_SECONDS: "660"
   MAX_PAGES_PER_TARGET: "3"
 
 jobs:
   scan:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [1, 2, 3, 4]
+    env:
+      GROUP: ${{ matrix.group }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -30,8 +34,39 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - run: playwright install --with-deps chromium
-      - name: Carrefour radar scan
-        run: xvfb-run -a python carrefour_radar.py
+      - name: Carrefour scan group ${{ matrix.group }}
+        run: |
+          sleep $(( (GROUP - 1) * 7 ))
+          xvfb-run -a python carrefour_radar.py scan
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() }}
+        with:
+          name: group-${{ matrix.group }}
+          path: out/group_${{ matrix.group }}.json
+          if-no-files-found: ignore
+          retention-days: 1
+
+  report:
+    needs: scan
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      CARREFOUR_TELEGRAM_TOKEN: ${{ secrets.CARREFOUR_TELEGRAM_TOKEN }}
+      CARREFOUR_CHAT_ID: ${{ secrets.NOW_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: group-*
+          path: out
+          merge-multiple: true
+      - name: Merge, alert, summarize
+        run: python carrefour_radar.py report
       - name: Save state
         if: ${{ always() }}
         run: |
