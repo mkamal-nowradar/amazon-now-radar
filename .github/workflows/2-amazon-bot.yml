@@ -1,0 +1,53 @@
+name: Amazon Egypt Deals Radar
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 */2 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: amazon-radar-scan
+  cancel-in-progress: false
+
+jobs:
+  scan-amazon:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install playwright aiogram requests
+          playwright install chromium
+          playwright install-deps chromium
+
+      - name: Run Amazon Deals Radar
+        env:
+          AMAZON_TELEGRAM_TOKEN: ${{ secrets.AMAZON_TELEGRAM_TOKEN || secrets.TELEGRAM_TOKEN }}
+          AMAZON_CHAT_ID: ${{ secrets.AMAZON_CHAT_ID || secrets.CHAT_ID || secrets.NOW_CHAT_ID }}
+          AMAZON_ASSOCIATE_TAG: ${{ secrets.AMAZON_ASSOCIATE_TAG }}
+          TELEGRAM_WEBHOOK_URL: ${{ secrets.TELEGRAM_WEBHOOK_URL }}
+        run: python amazon_bot.py --once
+
+      - name: Save config and sent deals cache
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add -f amazon_config.json sent_amazon.json 2>/dev/null || true
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: update amazon radar state [skip ci]"
+            git pull --rebase origin main || true
+            git push
+          fi
