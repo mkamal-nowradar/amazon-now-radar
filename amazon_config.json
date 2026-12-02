@@ -1,0 +1,61 @@
+{
+  "min_discount": 25,
+  "max_pages": 60,
+  "urls": [
+    {
+      "name": "شاشات",
+      "url": "https://link.amazon/B0c1BR1wO",
+      "min_discount": 25
+    },
+    {
+      "name": "ثلاجات",
+      "url": "https://link.amazon/B0fxlImv0",
+      "min_discount": 30
+    },
+    {
+      "name": "غسالات",
+      "url": "https://link.amazon/B0hXSBX0G",
+      "min_discount": 20
+    },
+    {
+      "name": "مكبرات صوت",
+      "url": "https://link.amazon/B03CdZCDW",
+      "min_discount": 25
+    },
+    {
+      "name": "موبايلات",
+      "url": "https://link.amazon/B05uFAzc6",
+      "min_discount": 20
+    },
+    {
+      "name": "لاب توب",
+      "url": "https://link.amazon/B0hKILTov",
+      "min_discount": 30
+    },
+    {
+      "name": "تابلت",
+      "url": "https://link.amazon/B06lO68Dp",
+      "min_discount": 25
+    },
+    {
+      "name": "تكييفات",
+      "url": "https://link.amazon/B0ht3imid",
+      "min_discount": 20
+    },
+    {
+      "name": "كوتشيات",
+      "url": "https://link.amazon/B0crYoRKw",
+      "min_discount": 35
+    },
+    {
+      "name": "طاسات",
+      "url": "https://link.amazon/B01zTOYQz",
+      "min_discount": 35
+    },
+    {
+      "name": "عطور",
+      "url": "https://link.amazon/B0gjqDl6V",
+      "min_discount": 50
+    }
+  ]
+}
