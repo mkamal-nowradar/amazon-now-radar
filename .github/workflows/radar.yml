@@ -8,17 +8,46 @@ permissions:
 concurrency:
   group: radar
   cancel-in-progress: false
+env:
+  NOW_TELEGRAM_TOKEN: ${{ secrets.NOW_TELEGRAM_TOKEN }}
+  NOW_CHAT_ID: ${{ secrets.NOW_CHAT_ID }}
+  AMAZON_COOKIES: ${{ secrets.AMAZON_COOKIES }}
+  MIN_DISCOUNT_PERCENT: "35"
+  REPEAT_HIGH_DISCOUNT_MIN: "60"
+  MAX_RUN_SECONDS: "1140"
 jobs:
-  run:
+  listen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Telegram listener (polls pending commands for up to 4 minutes)
+        run: timeout 240 python tg_listener.py || true
+      - name: Save state
+        run: |
+          git config user.name "radar-bot"
+          git config user.email "radar-bot@users.noreply.github.com"
+          git add -f sent_now*.json 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "state"
+            for i in 1 2 3 4 5; do git pull --rebase origin main && git push && break; sleep $((RANDOM % 5 + 2)); done
+          fi
+  scan:
+    needs: listen
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [a, b, c]
     env:
-      NOW_TELEGRAM_TOKEN: ${{ secrets.NOW_TELEGRAM_TOKEN }}
-      NOW_CHAT_ID: ${{ secrets.NOW_CHAT_ID }}
-      AMAZON_COOKIES: ${{ secrets.AMAZON_COOKIES }}
-      MIN_DISCOUNT_PERCENT: "35"
-      REPEAT_HIGH_DISCOUNT_MIN: "60"
-      MAX_RUN_SECONDS: "1140"
+      SCAN_GROUP: ${{ matrix.group }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,13 +56,31 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - run: playwright install --with-deps chromium
-      - name: Telegram listener (polls pending commands for up to 4 minutes)
-        run: timeout 240 python tg_listener.py || true
-      - name: Radar round
-        run: python run_all_groups.py
+      - name: Radar scan (group ${{ matrix.group }})
+        run: python amazon_now_bot.py
       - name: Save state
+        if: ${{ always() }}
         run: |
           git config user.name "radar-bot"
           git config user.email "radar-bot@users.noreply.github.com"
-          git add -f sent_now*.json 2>/dev/null || true
-          git diff --cached --quiet || (git commit -m "state" && git pull --rebase origin main && git push)
+          git add -f "sent_now_${SCAN_GROUP}.json" 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -m "state ${SCAN_GROUP}"
+            for i in 1 2 3 4 5 6; do git pull --rebase origin main && git push && break; sleep $((RANDOM % 8 + 2)); done
+          fi
+  summary:
+    needs: scan
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Combined Telegram summary
+        run: python -c "import run_all_groups as r; r.send_combined_summary()"
