@@ -1,0 +1,43 @@
+name: carrefour-egypt-radar
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: carrefour-radar
+  cancel-in-progress: false
+
+env:
+  CARREFOUR_TELEGRAM_TOKEN: ${{ secrets.CARREFOUR_TELEGRAM_TOKEN }}
+  CARREFOUR_CHAT_ID: ${{ secrets.NOW_CHAT_ID }}
+  MIN_DISCOUNT_PERCENT: "30"
+  MAX_RUN_SECONDS: "780"
+  MAX_PAGES_PER_TARGET: "3"
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: playwright install --with-deps chromium
+      - name: Carrefour radar scan
+        run: python carrefour_radar.py
+      - name: Save state
+        if: ${{ always() }}
+        run: |
+          git config user.name "radar-bot"
+          git config user.email "radar-bot@users.noreply.github.com"
+          git add -f sent_carrefour.json 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -qm "state carrefour"
+            for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep $((RANDOM % 8 + 2)); done
+          fi
