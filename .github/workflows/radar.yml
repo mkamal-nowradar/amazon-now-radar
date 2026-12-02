@@ -1,0 +1,39 @@
+name: amazon-now-radar
+on:
+  schedule:
+    - cron: "15 * * * *"
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: radar
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      NOW_TELEGRAM_TOKEN: ${{ secrets.NOW_TELEGRAM_TOKEN }}
+      NOW_CHAT_ID: ${{ secrets.NOW_CHAT_ID }}
+      AMAZON_COOKIES: ${{ secrets.AMAZON_COOKIES }}
+      MIN_DISCOUNT_PERCENT: "35"
+      REPEAT_HIGH_DISCOUNT_MIN: "60"
+      MAX_RUN_SECONDS: "1140"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: playwright install --with-deps chromium
+      - name: Telegram listener (polls pending commands for up to 4 minutes)
+        run: timeout 240 python tg_listener.py || true
+      - name: Radar round
+        run: python run_all_groups.py
+      - name: Save state
+        run: |
+          git config user.name "radar-bot"
+          git config user.email "radar-bot@users.noreply.github.com"
+          git add -f sent_now*.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "state" && git push)
