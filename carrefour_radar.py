@@ -30,6 +30,7 @@ CHAT_ID = (
     or ""
 ).strip()
 
+HEADED = (os.environ.get("HEADED") or "").strip() == "1"
 MIN_DISCOUNT = int((os.environ.get("MIN_DISCOUNT_PERCENT") or "30").strip())
 MAX_RUN_SECONDS = int((os.environ.get("MAX_RUN_SECONDS") or "900").strip())
 MAX_PAGES = int((os.environ.get("MAX_PAGES_PER_TARGET") or "3").strip())
@@ -180,7 +181,7 @@ def main():
     sent_this_run = []
 
     with sync_playwright() as pw:
-        browser = pw.chromium.launch(headless=True, args=[
+        browser = pw.chromium.launch(headless=not HEADED, args=[
             "--disable-blink-features=AutomationControlled", "--no-sandbox"])
         ctx = browser.new_context(
             locale="ar-EG",
@@ -189,6 +190,9 @@ def main():
             user_agent=("Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
                         "AppleWebKit/537.36 (KHTML, like Gecko) "
                         "Chrome/131.0.0.0 Safari/537.36"),
+        )
+        ctx.add_init_script(
+            "Object.defineProperty(navigator,'webdriver',{get:()=>undefined});"
         )
         page = ctx.new_page()
 
@@ -263,7 +267,13 @@ def main():
 
     if scanned == 0 and nav_failures:
         blocked = True
-    status = "سليمة ✅" if not blocked else "اتحجبت مؤقتًا ⛔ (ممكن حظر IP)"
+    if blocked:
+        # Stay silent on Telegram when the site blocks this IP: nothing useful
+        # for the user, and repeated blocked summaries are spam.
+        print("BLOCKED: no page loaded, likely IP block. No Telegram summary sent.")
+        print("nav_failures:", nav_failures, "run seconds:", int(time.time() - START_TS))
+        return
+    status = "سليمة ✅"
     summary = (
         f"🏁 انتهت جولة كارفور:\n"
         f"• المنتجات المفحوصة: {scanned}\n"
