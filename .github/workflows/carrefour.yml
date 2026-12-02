@@ -14,6 +14,7 @@ env:
   CARREFOUR_TELEGRAM_TOKEN: ${{ secrets.CARREFOUR_TELEGRAM_TOKEN }}
   CARREFOUR_CHAT_ID: ${{ secrets.NOW_CHAT_ID }}
   MIN_DISCOUNT_PERCENT: "30"
+  HEADED: "1"
   MAX_RUN_SECONDS: "780"
   MAX_PAGES_PER_TARGET: "3"
 
@@ -30,7 +31,7 @@ jobs:
       - run: pip install -r requirements.txt
       - run: playwright install --with-deps chromium
       - name: Carrefour radar scan
-        run: python carrefour_radar.py
+        run: xvfb-run -a python carrefour_radar.py
       - name: Save state
         if: ${{ always() }}
         run: |
