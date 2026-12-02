@@ -275,9 +275,25 @@
     "group": "c",
     "cats_done": 9,
     "cats_total": 9,
-    "items": 1986,
-    "sent": 0,
+    "items": 1987,
+    "sent": 1,
     "max_disc": 58,
     "session_healthy": true
+  },
+  "ASIN_B01BUEK1OE": {
+    "price": 15,
+    "ts": 1796246581
+  },
+  "PROD_B01BUEK1OE": {
+    "price": 15,
+    "ts": 1796246581
+  },
+  "IMG_418NU1Gl1WL": {
+    "price": 15,
+    "ts": 1796246581
+  },
+  "TITLE_mafa iceberg 1 pc": {
+    "price": 15,
+    "ts": 1796246581
   }
 }
