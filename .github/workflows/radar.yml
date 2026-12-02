@@ -16,30 +16,7 @@ env:
   REPEAT_HIGH_DISCOUNT_MIN: "60"
   MAX_RUN_SECONDS: "1140"
 jobs:
-  listen:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-          cache: pip
-      - run: pip install -r requirements.txt
-      - name: Telegram listener (polls pending commands for up to 4 minutes)
-        run: timeout 240 python tg_listener.py || true
-      - name: Save state
-        run: |
-          git config user.name "radar-bot"
-          git config user.email "radar-bot@users.noreply.github.com"
-          git add -f sent_now*.json 2>/dev/null || true
-          if ! git diff --cached --quiet; then
-            git commit -m "state"
-            for i in 1 2 3 4 5; do git pull --rebase origin main && git push && break; sleep $((RANDOM % 5 + 2)); done
-          fi
   scan:
-    needs: listen
-    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     strategy:
@@ -56,6 +33,21 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - run: playwright install --with-deps chromium
+      - name: Load latest Telegram settings into this group
+        run: |
+          cat > /tmp/sync.py <<'PY'
+          import json,os,sys
+          g=os.environ["SCAN_GROUP"]; f="sent_now_%s.json" % g
+          try: s=json.load(open(sys.argv[1]))
+          except Exception: sys.exit(0)
+          try: d=json.load(open(f))
+          except Exception: d={}
+          for k in ("__CUSTOM_DISCOUNT__","__CUSTOM_TARGETS__","__LAST_TG_UPDATE_ID__"):
+              if k in s: d[k]=s[k]
+              else: d.pop(k,None)
+          json.dump(d,open(f,"w"),ensure_ascii=False,indent=2)
+          PY
+          python /tmp/sync.py sent_now.json
       - name: Radar scan (group ${{ matrix.group }})
         run: python amazon_now_bot.py
       - name: Save state
@@ -63,10 +55,14 @@ jobs:
         run: |
           git config user.name "radar-bot"
           git config user.email "radar-bot@users.noreply.github.com"
+          git fetch -q origin main
+          if git show origin/main:sent_now.json > /tmp/shared.json 2>/dev/null; then
+            python /tmp/sync.py /tmp/shared.json
+          fi
           git add -f "sent_now_${SCAN_GROUP}.json" 2>/dev/null || true
           if ! git diff --cached --quiet; then
-            git commit -m "state ${SCAN_GROUP}"
-            for i in 1 2 3 4 5 6; do git pull --rebase origin main && git push && break; sleep $((RANDOM % 8 + 2)); done
+            git commit -qm "state ${SCAN_GROUP}"
+            for i in 1 2 3 4 5 6; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep $((RANDOM % 8 + 2)); done
           fi
   summary:
     needs: scan
