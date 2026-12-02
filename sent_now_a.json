@@ -65,19 +65,19 @@
   },
   "ASIN_B07YP1DG5T": {
     "price": 112,
-    "ts": 1796249105
+    "ts": 1796250095
   },
   "PROD_B07YP1DG5T": {
     "price": 112,
-    "ts": 1796249105
+    "ts": 1796250095
   },
   "IMG_41hz1q1BP7L": {
     "price": 112,
-    "ts": 1796249105
+    "ts": 1796250095
   },
   "TITLE_flying goose sriracha hot ch": {
     "price": 112,
-    "ts": 1796249105
+    "ts": 1796250095
   },
   "ASIN_B08WJKLXG7": {
     "price": 40,
@@ -371,9 +371,25 @@
     "group": "a",
     "cats_done": 10,
     "cats_total": 10,
-    "items": 1720,
-    "sent": 1,
+    "items": 1723,
+    "sent": 2,
     "max_disc": 82,
     "session_healthy": true
+  },
+  "ASIN_B01M9C0P9Z": {
+    "price": 120,
+    "ts": 1796250018
+  },
+  "PROD_B01M9C0P9Z": {
+    "price": 120,
+    "ts": 1796250018
+  },
+  "IMG_41XgdbiZZXL": {
+    "price": 120,
+    "ts": 1796250018
+  },
+  "TITLE_galaxy miniatures chocolate": {
+    "price": 120,
+    "ts": 1796250018
   }
 }
