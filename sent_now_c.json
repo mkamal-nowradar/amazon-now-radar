@@ -275,8 +275,8 @@
     "group": "c",
     "cats_done": 9,
     "cats_total": 9,
-    "items": 1974,
-    "sent": 0,
+    "items": 1976,
+    "sent": 1,
     "max_disc": 58,
     "session_healthy": true
   },
@@ -295,5 +295,21 @@
   "TITLE_mafa iceberg 1 pc": {
     "price": 15,
     "ts": 1796246581
+  },
+  "ASIN_B0FWCD6MVF": {
+    "price": 155,
+    "ts": 1796251112
+  },
+  "PROD_B0FWCD6MVF": {
+    "price": 155,
+    "ts": 1796251112
+  },
+  "IMG_41YCpVjmXwL": {
+    "price": 155,
+    "ts": 1796251112
+  },
+  "TITLE_mafaza beef frankfurters": {
+    "price": 155,
+    "ts": 1796251112
   }
 }
