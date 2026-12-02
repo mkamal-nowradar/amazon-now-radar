@@ -15,12 +15,13 @@ Env:
 """
 
 import os
+import sys
+import glob
 import re
 import json
 import time
 import urllib.parse
 import requests
-from playwright.sync_api import sync_playwright
 
 TELEGRAM_TOKEN = (os.environ.get("CARREFOUR_TELEGRAM_TOKEN") or "").strip()
 CHAT_ID = (
@@ -88,6 +89,18 @@ CATALOG = [
     ("أدوات مدرسية ومكتبية", "/mafegy/ar/c/NFEGY1300000"),
     ("منتجات ورقية", "/mafegy/ar/c/NFEGY9000000"),
 ]
+# Parallel groups: 1 = priority + promo pages, 2-4 = full catalog by department.
+GROUP = int((os.environ.get("GROUP") or "1").strip())
+GROUP_CATALOG = {
+    1: [],
+    2: ["السوبر ماركت (كامل)", "المشروبات (كامل)"],
+    3: ["أطعمة طازجة", "المخبوزات", "أغذية عضوية وحيوية",
+        "مستلزمات الأطفال (كامل)", "أطعمة مجمدة (كامل)", "الجمال والعناية الشخصية"],
+    4: ["أدوات التنظيف المنزلية", "منتجات المنزل والحدائق", "الإلكترونيات والأجهزة المنزلية",
+        "موبيلات والكترونيات", "ملابس وحقائب", "ألعاب أطفال",
+        "أدوات مدرسية ومكتبية", "منتجات ورقية"],
+}
+OUT_DIR = "out"
 PRIORITY_PAGES = int((os.environ.get("PRIORITY_PAGES") or "8").strip())
 MAX_CATALOG_PAGES = 400
 CURSOR_KEY = "__cursor__"
@@ -207,50 +220,26 @@ def scan(page, url):
     return page.evaluate(CARD_JS)
 
 
-def main():
+def scan_main():
+    from playwright.sync_api import sync_playwright
     state = load_state()
-    cur = state.get(CURSOR_KEY) or {}
+    cur = state.get(f"__cursor_g{GROUP}__") or {}
     scanned_ids = set()
     per_label = {}
-    stats = {"alerts": 0, "prio_alerts": 0, "top": 0, "nav_failures": 0, "blocked": False}
-    sent_this_run = []
+    deals = {}
+    stats = {"nav_failures": 0, "blocked": False}
 
-    def handle_items(items, label):
+    def collect(items, label):
         for it in items:
             d = it["discount"]
             if not d or d < MIN_DISCOUNT or not it["price"]:
                 continue
-            stats["top"] = max(stats["top"], d)
-            pid = it["id"]
-            prev = state.get(pid)
-            alert = False
-            if not prev:
-                alert = True
-            elif d >= prev.get("discount", 0) + REPEAT_DISCOUNT_JUMP:
-                alert = True
-            elif it["price"] <= prev.get("price", 0) * (1 - PRICE_DROP_ALERT):
-                alert = True
-            state[pid] = {"discount": d, "price": it["price"], "ts": time.time()}
-            if not alert:
+            old = deals.get(it["id"])
+            if old and (old["label"] in PRIORITY_LABELS or label not in PRIORITY_LABELS):
                 continue
-            link = urllib.parse.urljoin(BASE, it["href"].split("?")[0])
-            prio = label in PRIORITY_LABELS
-            msg = (
-                f"{'⭐ ' if prio else ''}🛒 <b>خصم {d}% في كارفور</b>\n"
-                f"{esc(it['name'])}\n"
-                f"💰 <b>{fmt(it['price'])} جنيه</b>"
-                + (f" بدل <s>{fmt(it['old'])}</s>" if it["old"] else "")
-                + f"\n🏷 القسم: <b>{esc(label)}</b>\n🔗 {link}"
-            )
-            if tg_send(msg):
-                stats["alerts"] += 1
-                if prio:
-                    stats["prio_alerts"] += 1
-                sent_this_run.append((d, it["name"]))
-                time.sleep(1)
+            deals[it["id"]] = dict(it, label=label)
 
     def run_target(page, label, path, start_page, max_pages):
-        """Scan pages of one target. Returns (next_page, finished)."""
         seen_first = None
         pnum = start_page
         while pnum < start_page + max_pages:
@@ -284,13 +273,16 @@ def main():
             fresh = [i for i in items if i["id"] not in scanned_ids]
             scanned_ids.update(i["id"] for i in items)
             per_label[label] = per_label.get(label, 0) + len(fresh)
-            handle_items(items, label)
+            collect(items, label)
             pnum += 1
         return pnum, False
 
-    cat_idx = cur.get("idx", 0) % len(CATALOG)
+    def ok():
+        return not time_up() and not stats["blocked"] and stats["nav_failures"] < 3
+
+    mine = [(l, p) for l, p in CATALOG if l in GROUP_CATALOG.get(GROUP, [])]
+    cat_idx = cur.get("idx", 0) % len(mine) if mine else 0
     cat_page = cur.get("page", 0)
-    cat_done = 0
     cat_stop = ""
 
     with sync_playwright() as pw:
@@ -309,63 +301,139 @@ def main():
         )
         page = ctx.new_page()
 
-        # Phase 1: priority sections (cheese, dairy, food, Nescafe, chocolate)
-        for label, path in PRIORITY_TARGETS:
-            if time_up() or stats["blocked"] or stats["nav_failures"] >= 3:
-                break
-            run_target(page, label, path, 0, PRIORITY_PAGES)
-        # Phase 2: promo / other sections
-        for label, path in REGULAR_TARGETS:
-            if time_up() or stats["blocked"] or stats["nav_failures"] >= 3:
-                break
-            run_target(page, label, path, 0, MAX_PAGES)
-        # Phase 3: full catalog, resuming from the saved cursor
-        steps = 0
-        while not time_up() and not stats["blocked"] and stats["nav_failures"] < 3 and steps < len(CATALOG) * 2:
-            label, path = CATALOG[cat_idx]
-            nxt, finished = run_target(page, label, path, cat_page, MAX_CATALOG_PAGES)
-            if finished:
-                cat_done += 1
-                cat_idx = (cat_idx + 1) % len(CATALOG)
-                cat_page = 0
-                steps += 1
-            else:
-                cat_page = nxt
-                cat_stop = f"{label} صفحة {nxt}"
-                break
-
+        if GROUP == 1:
+            for label, path in PRIORITY_TARGETS:
+                if not ok():
+                    break
+                run_target(page, label, path, 0, PRIORITY_PAGES)
+            for label, path in REGULAR_TARGETS:
+                if not ok():
+                    break
+                run_target(page, label, path, 0, MAX_PAGES)
+        else:
+            steps = 0
+            while mine and ok() and steps < len(mine) * 2:
+                label, path = mine[cat_idx]
+                nxt, finished = run_target(page, label, path, cat_page, MAX_CATALOG_PAGES)
+                if finished:
+                    cat_idx = (cat_idx + 1) % len(mine)
+                    cat_page = 0
+                    steps += 1
+                else:
+                    cat_page = nxt
+                    cat_stop = f"{label} صفحة {nxt}"
+                    break
         browser.close()
 
-    scanned = len(scanned_ids)
-    if scanned == 0 and stats["nav_failures"]:
-        stats["blocked"] = True
-    if stats["blocked"] and scanned == 0:
-        # Stay silent on Telegram when the site blocks this IP.
-        print("BLOCKED: no page loaded, likely IP block. No Telegram summary sent.")
-        print("nav_failures:", stats["nav_failures"], "run seconds:", int(time.time() - START_TS))
+    os.makedirs(OUT_DIR, exist_ok=True)
+    res = {
+        "group": GROUP,
+        "scanned_ids": sorted(scanned_ids),
+        "per_label": per_label,
+        "deals": list(deals.values()),
+        "cursor": {"idx": cat_idx, "page": cat_page, "stop": cat_stop} if mine else None,
+        "blocked": stats["blocked"],
+        "nav_failures": stats["nav_failures"],
+        "seconds": int(time.time() - START_TS),
+    }
+    with open(f"{OUT_DIR}/group_{GROUP}.json", "w", encoding="utf-8") as f:
+        json.dump(res, f, ensure_ascii=False)
+    print(f"group {GROUP}: scanned {len(scanned_ids)} deals {len(deals)} blocked={stats['blocked']} "
+          f"nav_failures={stats['nav_failures']} seconds={res['seconds']} stop={cat_stop}")
+
+
+def report_main():
+    state = load_state()
+    groups = []
+    for fn in sorted(glob.glob(f"{OUT_DIR}/group_*.json")):
+        try:
+            with open(fn, "r", encoding="utf-8") as f:
+                groups.append(json.load(f))
+        except Exception as e:
+            print("bad group file", fn, e)
+    all_ids = set()
+    per_label = {}
+    deals = {}
+    for g in groups:
+        all_ids.update(g["scanned_ids"])
+        for k, v in g["per_label"].items():
+            per_label[k] = per_label.get(k, 0) + v
+        for d in g["deals"]:
+            old = deals.get(d["id"])
+            if old and (old["label"] in PRIORITY_LABELS or d["label"] not in PRIORITY_LABELS):
+                continue
+            deals[d["id"]] = d
+        if g.get("cursor"):
+            state[f"__cursor_g{g['group']}__"] = {
+                "idx": g["cursor"]["idx"], "page": g["cursor"]["page"], "ts": time.time()}
+    scanned = len(all_ids)
+    if scanned == 0:
+        print("BLOCKED or nothing scanned: no Telegram summary sent.")
+        for g in groups:
+            print("group", g["group"], "blocked", g["blocked"], "nav_failures", g["nav_failures"])
+        save_state(state)
         return
 
-    state[CURSOR_KEY] = {"idx": cat_idx, "page": cat_page, "ts": time.time()}
+    alerts = 0
+    prio_alerts = 0
+    top = 0
+    ordered = sorted(deals.values(), key=lambda x: (x["label"] not in PRIORITY_LABELS, -x["discount"]))
+    for it in ordered:
+        d = it["discount"]
+        top = max(top, d)
+        pid = it["id"]
+        prev = state.get(pid)
+        alert = False
+        if not prev:
+            alert = True
+        elif d >= prev.get("discount", 0) + REPEAT_DISCOUNT_JUMP:
+            alert = True
+        elif it["price"] <= prev.get("price", 0) * (1 - PRICE_DROP_ALERT):
+            alert = True
+        state[pid] = {"discount": d, "price": it["price"], "ts": time.time()}
+        if not alert:
+            continue
+        label = it["label"]
+        prio = label in PRIORITY_LABELS
+        link = urllib.parse.urljoin(BASE, it["href"].split("?")[0])
+        msg = (
+            f"{'⭐ ' if prio else ''}🛒 <b>خصم {d}% في كارفور</b>\n"
+            f"{esc(it['name'])}\n"
+            f"💰 <b>{fmt(it['price'])} جنيه</b>"
+            + (f" بدل <s>{fmt(it['old'])}</s>" if it["old"] else "")
+            + f"\n🏷 القسم: <b>{esc(label)}</b>\n🔗 {link}"
+        )
+        if tg_send(msg):
+            alerts += 1
+            if prio:
+                prio_alerts += 1
+            time.sleep(1)
     save_state(state)
 
     prio_counts = [f"{esc(l)} {per_label.get(l, 0)}" for l, _ in PRIORITY_TARGETS]
-    cat_total = sum(v for k, v in per_label.items() if k in {c[0] for c in CATALOG})
-    status = "سليمة ✅" if not stats["blocked"] else "اتحجبت جزئيًا ⚠️"
+    cat_labels = {c[0] for c in CATALOG}
+    cat_total = sum(v for k, v in per_label.items() if k in cat_labels)
+    stops = [g["cursor"]["stop"] for g in groups if g.get("cursor") and g["cursor"].get("stop")]
+    bad = [str(g["group"]) for g in groups if g["blocked"] or g["nav_failures"]]
+    status = "سليمة ✅" if not bad else f"مجموعات فيها مشاكل ⚠️: {', '.join(bad)}"
     summary = (
         f"🏁 انتهت جولة كارفور:\n"
-        f"• المنتجات المفحوصة: {scanned}\n"
+        f"• المنتجات المفحوصة: {scanned} (في {len(groups)} مجموعات متوازية)\n"
         f"• الأقسام المفضلة ⭐: " + " | ".join(prio_counts) + "\n"
-        f"• الكتالوج الكامل: {cat_total} منتج في الجولة دي"
-        + (f" (وقفت عند {esc(cat_stop)}، وهكمّل منها الجولة الجاية)" if cat_stop else " (خلصت لفة كاملة)")
+        f"• الكتالوج الكامل: {cat_total} منتج"
+        + (f" (وقفت عند: {' / '.join(esc(s) for s in stops)}، وهكمّل منها)" if stops else " (خلصت لفة كاملة)")
         + "\n"
-        f"• العروض المُرسلة: {stats['alerts']} (منها ⭐ {stats['prio_alerts']})\n"
-        f"• أعلى خصم: {stats['top']}%\n"
+        f"• العروض المُرسلة: {alerts} (منها ⭐ {prio_alerts})\n"
+        f"• أعلى خصم: {top}%\n"
         f"• حالة الجلسة: {status}"
     )
     tg_send(summary)
     print(summary)
-    print("run seconds:", int(time.time() - START_TS))
 
 
 if __name__ == "__main__":
-    main()
+    mode = (sys.argv[1] if len(sys.argv) > 1 else "scan")
+    if mode == "report":
+        report_main()
+    else:
+        scan_main()
