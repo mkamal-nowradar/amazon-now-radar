@@ -71,6 +71,15 @@ REGULAR_TARGETS = [
 # Full catalog: every top-level department, paged until it runs out.
 # Each run resumes where the previous one stopped (cursor stored in the
 # state file), so the whole catalog is covered over a few runs.
+# Meat, poultry and fish departments (scanned in group 1 after the priority sections).
+MEAT_TARGETS = [
+    ("لحوم ودواجن", "/mafegy/ar/c/FEGY1670000"),
+    ("سمك ومأكولات بحرية", "/mafegy/ar/c/FEGY1640000"),
+    ("مقبلات لحوم", "/mafegy/ar/c/FEGY1620000"),
+    ("لحوم ودواجن مجمدة", "/mafegy/ar/c/FEGY6050000"),
+    ("سمك مجمد", "/mafegy/ar/c/FEGY6010100"),
+]
+
 CATALOG = [
     ("السوبر ماركت (كامل)", "/mafegy/ar/c/FEGY1700000"),
     ("أطعمة طازجة", "/mafegy/ar/c/FEGY1600000"),
@@ -303,6 +312,10 @@ def scan_main():
 
         if GROUP == 1:
             for label, path in PRIORITY_TARGETS:
+                if not ok():
+                    break
+                run_target(page, label, path, 0, PRIORITY_PAGES)
+            for label, path in MEAT_TARGETS:
                 if not ok():
                     break
                 run_target(page, label, path, 0, PRIORITY_PAGES)
