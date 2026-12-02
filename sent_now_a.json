@@ -65,19 +65,19 @@
   },
   "ASIN_B07YP1DG5T": {
     "price": 112,
-    "ts": 1796243226
+    "ts": 1796245327
   },
   "PROD_B07YP1DG5T": {
     "price": 112,
-    "ts": 1796243226
+    "ts": 1796245327
   },
   "IMG_41hz1q1BP7L": {
     "price": 112,
-    "ts": 1796243226
+    "ts": 1796245327
   },
   "TITLE_flying goose sriracha hot ch": {
     "price": 112,
-    "ts": 1796243226
+    "ts": 1796245327
   },
   "ASIN_B08WJKLXG7": {
     "price": 40,
@@ -371,8 +371,8 @@
     "group": "a",
     "cats_done": 10,
     "cats_total": 10,
-    "items": 1714,
-    "sent": 23,
+    "items": 1718,
+    "sent": 1,
     "max_disc": 82,
     "session_healthy": true
   }
