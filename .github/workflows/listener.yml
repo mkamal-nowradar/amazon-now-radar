@@ -1,0 +1,49 @@
+name: telegram-listener
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: listener
+  cancel-in-progress: false
+jobs:
+  listen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NOW_TELEGRAM_TOKEN: ${{ secrets.NOW_TELEGRAM_TOKEN }}
+      NOW_CHAT_ID: ${{ secrets.NOW_CHAT_ID }}
+      AMAZON_COOKIES: ${{ secrets.AMAZON_COOKIES }}
+      MIN_DISCOUNT_PERCENT: "35"
+      REPEAT_HIGH_DISCOUNT_MIN: "60"
+      MAX_RUN_SECONDS: "1140"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: playwright install --with-deps chromium
+      - name: Listen for Telegram commands (about 14 minutes, then the next run takes over)
+        run: |
+          git config user.name "radar-bot"
+          git config user.email "radar-bot@users.noreply.github.com"
+          commit_state() {
+            git add -f sent_now.json 2>/dev/null || true
+            if ! git diff --cached --quiet; then
+              git commit -qm "settings"
+              git checkout -q -- . 2>/dev/null || true
+              for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 3; done
+            fi
+          }
+          timeout 840 python tg_listener.py &
+          LP=$!
+          while kill -0 "$LP" 2>/dev/null; do
+            sleep 45
+            commit_state
+          done
+          wait "$LP" || true
+          commit_state
