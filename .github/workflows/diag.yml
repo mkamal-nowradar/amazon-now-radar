@@ -1,0 +1,32 @@
+name: diag
+on:
+  workflow_dispatch: {}
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      NOW_TELEGRAM_TOKEN: ${{ secrets.NOW_TELEGRAM_TOKEN }}
+      NOW_CHAT_ID: ${{ secrets.NOW_CHAT_ID }}
+    steps:
+      - name: Telegram check
+        run: |
+          python3 - <<'PY'
+          import os, json, urllib.request, urllib.error
+          t = os.environ.get("NOW_TELEGRAM_TOKEN", "")
+          c = os.environ.get("NOW_CHAT_ID", "")
+          print("token_len", len(t), "has_colon", ":" in t, "has_space_or_quote", any(x in t for x in ' "\'\n'))
+          print("chat_ids", [len(x) for x in c.split(",")])
+          def call(method, data=None):
+              req = urllib.request.Request(f"https://api.telegram.org/bot{t.strip()}/{method}", data=json.dumps(data).encode() if data else None, headers={"Content-Type": "application/json"})
+              try:
+                  r = urllib.request.urlopen(req, timeout=20)
+                  return r.status, r.read().decode()[:300]
+              except urllib.error.HTTPError as e:
+                  return e.code, e.read().decode()[:300]
+              except Exception as e:
+                  return "ERR", str(e)[:200]
+          print("getMe", call("getMe"))
+          for cid in [x.strip() for x in c.split(",") if x.strip()]:
+              print("send", cid[:3] + "***", call("sendMessage", {"chat_id": cid, "text": "اختبار من GitHub Actions"}))
+          PY
