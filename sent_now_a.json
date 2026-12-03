@@ -371,10 +371,11 @@
     "group": "a",
     "cats_done": 9,
     "cats_total": 9,
-    "items": 1651,
-    "sent": 1,
+    "items": 1515,
+    "sent": 2,
     "max_disc": 82,
-    "session_healthy": true
+    "session_healthy": true,
+    "area": "OTHER"
   },
   "ASIN_B01M9C0P9Z": {
     "price": 120,
@@ -391,5 +392,37 @@
   "TITLE_galaxy miniatures chocolate": {
     "price": 120,
     "ts": 1796250018
+  },
+  "ASIN_B08WJNP73F": {
+    "price": 77.7,
+    "ts": 1796257814
+  },
+  "PROD_B08WJNP73F": {
+    "price": 77.7,
+    "ts": 1796257814
+  },
+  "IMG_31wBt+krYkL": {
+    "price": 77.7,
+    "ts": 1796257814
+  },
+  "TITLE_healthy mill crunchy waffle": {
+    "price": 77.7,
+    "ts": 1796257814
+  },
+  "ASIN_B0BCZHVBPC": {
+    "price": 150,
+    "ts": 1796258089
+  },
+  "PROD_B0BCZHVBPC": {
+    "price": 150,
+    "ts": 1796258089
+  },
+  "IMG_51dN5agIpdL": {
+    "price": 150,
+    "ts": 1796258089
+  },
+  "TITLE_puvana pet natural water 600": {
+    "price": 150,
+    "ts": 1796258089
   }
 }
