@@ -147,10 +147,11 @@
     "group": "b",
     "cats_done": 9,
     "cats_total": 9,
-    "items": 1527,
-    "sent": 0,
+    "items": 1288,
+    "sent": 1,
     "max_disc": 82,
-    "session_healthy": true
+    "session_healthy": true,
+    "area": "OTHER"
   },
   "ASIN_B01M9C0P9Z": {
     "price": 126,
@@ -167,5 +168,21 @@
   "TITLE_galaxy miniatures chocolate": {
     "price": 126,
     "ts": 1796249599
+  },
+  "ASIN_B08X5YTBFW": {
+    "price": 28.5,
+    "ts": 1796257857
+  },
+  "PROD_B08X5YTBFW": {
+    "price": 28.5,
+    "ts": 1796257857
+  },
+  "IMG_318B51FokDL": {
+    "price": 28.5,
+    "ts": 1796257857
+  },
+  "TITLE_fuchs interdent toothbrush f": {
+    "price": 28.5,
+    "ts": 1796257857
   }
 }
