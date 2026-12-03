@@ -145,10 +145,10 @@
   },
   "__LAST_STATS__": {
     "group": "b",
-    "cats_done": 9,
-    "cats_total": 9,
-    "items": 1302,
-    "sent": 0,
+    "cats_done": 17,
+    "cats_total": 17,
+    "items": 1805,
+    "sent": 3,
     "max_disc": 82,
     "session_healthy": true,
     "area": "ALEXANDRIA"
@@ -184,5 +184,53 @@
   "TITLE_fuchs interdent toothbrush f": {
     "price": 28.5,
     "ts": 1796257857
+  },
+  "ASIN_B0CFX77GFZ": {
+    "price": 99.75,
+    "ts": 1796278102
+  },
+  "PROD_B0CFX77GFZ": {
+    "price": 99.75,
+    "ts": 1796278102
+  },
+  "IMG_41fkzg5ds6L": {
+    "price": 99.75,
+    "ts": 1796278102
+  },
+  "TITLE_lipton green teabag": {
+    "price": 99.75,
+    "ts": 1796278102
+  },
+  "ASIN_B07FZPPXHQ": {
+    "price": 60.5,
+    "ts": 1796278103
+  },
+  "PROD_B07FZPPXHQ": {
+    "price": 60.5,
+    "ts": 1796278103
+  },
+  "IMG_41zLVgDkoQL": {
+    "price": 60.5,
+    "ts": 1796278103
+  },
+  "TITLE_el arosa black tea": {
+    "price": 60.5,
+    "ts": 1796278103
+  },
+  "ASIN_B08WJN74WN": {
+    "price": 47.25,
+    "ts": 1796278198
+  },
+  "PROD_B08WJN74WN": {
+    "price": 47.25,
+    "ts": 1796278198
+  },
+  "IMG_413iNVxeiOL": {
+    "price": 47.25,
+    "ts": 1796278198
+  },
+  "TITLE_feba balsam plus sensitive d": {
+    "price": 47.25,
+    "ts": 1796278198
   }
 }
