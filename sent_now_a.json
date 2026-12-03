@@ -65,19 +65,19 @@
   },
   "ASIN_B07YP1DG5T": {
     "price": 112,
-    "ts": 1796313906
+    "ts": 1796315092
   },
   "PROD_B07YP1DG5T": {
     "price": 112,
-    "ts": 1796313906
+    "ts": 1796315092
   },
   "IMG_41hz1q1BP7L": {
     "price": 112,
-    "ts": 1796313906
+    "ts": 1796315092
   },
   "TITLE_flying goose sriracha hot ch": {
     "price": 112,
-    "ts": 1796313906
+    "ts": 1796315092
   },
   "ASIN_B08WJKLXG7": {
     "price": 40,
@@ -371,7 +371,7 @@
     "group": "a",
     "cats_done": 17,
     "cats_total": 17,
-    "items": 1890,
+    "items": 1891,
     "sent": 2,
     "max_disc": 82,
     "session_healthy": true,
@@ -443,18 +443,18 @@
   },
   "ASIN_B0BVBQN7WN": {
     "price": 15.75,
-    "ts": 1796314217
+    "ts": 1796315397
   },
   "PROD_B0BVBQN7WN": {
     "price": 15.75,
-    "ts": 1796314217
+    "ts": 1796315397
   },
   "IMG_51kf3JsjO1L": {
     "price": 15.75,
-    "ts": 1796314217
+    "ts": 1796315397
   },
   "TITLE_knorr hawawshi mix": {
     "price": 15.75,
-    "ts": 1796314217
+    "ts": 1796315397
   }
 }
