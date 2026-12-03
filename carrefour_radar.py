@@ -110,6 +110,18 @@ GROUP_CATALOG = {
         "أدوات مدرسية ومكتبية", "منتجات ورقية"],
 }
 OUT_DIR = "out"
+
+# Delivery area = Alexandria (cookies the site sets when you pick
+# "Alexandria Governorate, Egypt" as the delivery location).
+AREA_NAME = "Alexandria Governorate, Egypt"
+AREA_COOKIES = {
+    "mafegy-preferred-delivery-area": AREA_NAME,
+    "lat": "31.2455623",
+    "long": "29.9671317",
+    "posInfo": "express=209_Zone02,food=209_Zone01,nonfood=299_Zone02",
+    "posInfo2": "express=209_Zone02,food=209_Zone01,nonfood=299_Zone02",
+    "tabInfo": "SLOTTED|DEFAULT|MKP_GLOBAL#ANY,EXPRESS|BW#ANY",
+}
 PRIORITY_PAGES = int((os.environ.get("PRIORITY_PAGES") or "8").strip())
 MAX_CATALOG_PAGES = 400
 CURSOR_KEY = "__cursor__"
@@ -279,6 +291,14 @@ def scan_main():
             if seen_first and items[0]["id"] == seen_first:
                 return pnum, True
             seen_first = items[0]["id"]
+            if not stats.get("area"):
+                try:
+                    stats["area"] = page.evaluate(
+                        "() => ({c: document.cookie.split('; ').filter(x => /^(mafegy-preferred-delivery-area|posInfo)=/.test(x)).join(' ; '),"
+                        " h: (document.querySelector('header')||document.body).innerText.slice(0,200).replace(/\\n/g,' | ')})")
+                    print("AREA CHECK:", stats["area"])
+                except Exception as e:
+                    stats["area"] = {"c": "", "h": f"err {e}"}
             fresh = [i for i in items if i["id"] not in scanned_ids]
             scanned_ids.update(i["id"] for i in items)
             per_label[label] = per_label.get(label, 0) + len(fresh)
@@ -308,6 +328,10 @@ def scan_main():
         ctx.add_init_script(
             "Object.defineProperty(navigator,'webdriver',{get:()=>undefined});"
         )
+        ctx.add_cookies([
+            {"name": k, "value": v, "domain": ".carrefouregypt.com", "path": "/"}
+            for k, v in AREA_COOKIES.items()
+        ])
         page = ctx.new_page()
 
         if GROUP == 1:
@@ -348,6 +372,7 @@ def scan_main():
         "blocked": stats["blocked"],
         "nav_failures": stats["nav_failures"],
         "seconds": int(time.time() - START_TS),
+        "area": stats.get("area"),
     }
     with open(f"{OUT_DIR}/group_{GROUP}.json", "w", encoding="utf-8") as f:
         json.dump(res, f, ensure_ascii=False)
@@ -428,6 +453,10 @@ def report_main():
     cat_total = sum(v for k, v in per_label.items() if k in cat_labels)
     stops = [g["cursor"]["stop"] for g in groups if g.get("cursor") and g["cursor"].get("stop")]
     bad = [str(g["group"]) for g in groups if g["blocked"] or g["nav_failures"]]
+    areas = [g.get("area") or {} for g in groups]
+    area_ok = [("Alexandria" in (a.get("h", "") + a.get("c", ""))) and ("209_Zone" in a.get("c", "")) for a in areas]
+    area_line = ("📍 المنطقة: الإسكندرية ✅" if area_ok and all(area_ok)
+                 else f"📍 المنطقة: ⚠️ مش متأكد ({sum(area_ok)}/{len(area_ok)} مجموعات إسكندرية)")
     status = "سليمة ✅" if not bad else f"مجموعات فيها مشاكل ⚠️: {', '.join(bad)}"
     summary = (
         f"🏁 انتهت جولة كارفور:\n"
@@ -438,6 +467,7 @@ def report_main():
         + "\n"
         f"• العروض المُرسلة: {alerts} (منها ⭐ {prio_alerts})\n"
         f"• أعلى خصم: {top}%\n"
+        f"• {area_line}\n"
         f"• حالة الجلسة: {status}"
     )
     tg_send(summary)
