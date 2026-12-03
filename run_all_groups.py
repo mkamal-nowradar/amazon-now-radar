@@ -29,6 +29,7 @@ def send_combined_summary():
     total_sent = 0
     max_disc = 0
     all_healthy = True
+    areas = []
     found_any = False
 
     for g in ("a", "b", "c"):
@@ -41,6 +42,7 @@ def send_combined_summary():
             st = data.get("__LAST_STATS__")
             if isinstance(st, dict):
                 found_any = True
+                areas.append(str(st.get("area", "NOT_CHECKED")))
                 total_items += int(st.get("items", 0) or 0)
                 total_sent += int(st.get("sent", 0) or 0)
                 d = int(st.get("max_disc", 0) or 0)
@@ -53,8 +55,11 @@ def send_combined_summary():
 
     if TOKEN and CHAT_ID and found_any:
         status_text = "سليمة ✅" if all_healthy else "تحذير ⚠️"
+        area_ok = bool(areas) and all(a == "ALEXANDRIA" for a in areas)
+        area_line = "📍 المنطقة: الإسكندرية ✅\n" if area_ok else f"📍 المنطقة: ⚠️ مش إسكندرية ({', '.join(areas)})\n"
         text = (
             "🏁 انتهت جولة Amazon Now:\n"
+            f"{area_line}"
             f"• المنتجات المفحوصة: {total_items}\n"
             f"• العروض المُرسلة: {total_sent}\n"
             f"• أعلى خصم: {max_disc}%\n"
