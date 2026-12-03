@@ -145,13 +145,13 @@
   },
   "__LAST_STATS__": {
     "group": "b",
-    "cats_done": 9,
+    "cats_done": 2,
     "cats_total": 9,
-    "items": 1291,
+    "items": 410,
     "sent": 0,
-    "max_disc": 82,
-    "session_healthy": true,
-    "area": "OTHER"
+    "max_disc": 28,
+    "session_healthy": false,
+    "area": "ALEXANDRIA"
   },
   "ASIN_B01M9C0P9Z": {
     "price": 126,
@@ -184,5 +184,6 @@
   "TITLE_fuchs interdent toothbrush f": {
     "price": 28.5,
     "ts": 1796257857
-  }
+  },
+  "__COOKIE_ALERT_TS__": 1796260914
 }
