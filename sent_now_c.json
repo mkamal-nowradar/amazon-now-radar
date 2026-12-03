@@ -273,13 +273,13 @@
   },
   "__LAST_STATS__": {
     "group": "c",
-    "cats_done": 9,
-    "cats_total": 9,
-    "items": 1742,
+    "cats_done": 0,
+    "cats_total": 8,
+    "items": 0,
     "sent": 0,
-    "max_disc": 54,
-    "session_healthy": true,
-    "area": "OTHER"
+    "max_disc": 0,
+    "session_healthy": false,
+    "area": "ALEXANDRIA"
   },
   "ASIN_B01BUEK1OE": {
     "price": 15,
@@ -312,5 +312,6 @@
   "TITLE_mafaza beef frankfurters": {
     "price": 155,
     "ts": 1796251112
-  }
+  },
+  "__COOKIE_ALERT_TS__": 1796261477
 }
