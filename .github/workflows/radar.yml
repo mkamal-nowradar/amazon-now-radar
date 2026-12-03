@@ -30,7 +30,19 @@ jobs:
           python-version: "3.11"
           cache: pip
       - run: pip install -r requirements.txt
-      - run: playwright install --with-deps chromium
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-${{ runner.os }}-${{ hashFiles('requirements.txt') }}
+      - name: Install Playwright (bounded retry)
+        run: |
+          ok=0
+          for i in 1 2 3; do
+            if timeout 240 playwright install --with-deps chromium; then ok=1; break; fi
+            echo "playwright install attempt $i failed or timed out"; sleep 5
+          done
+          [ "$ok" = 1 ] || exit 1
       - name: Load latest Telegram settings into this group
         run: |
           cat > /tmp/sync.py <<'PY'
