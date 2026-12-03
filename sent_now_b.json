@@ -147,8 +147,8 @@
     "group": "b",
     "cats_done": 17,
     "cats_total": 17,
-    "items": 1769,
-    "sent": 0,
+    "items": 1768,
+    "sent": 1,
     "max_disc": 82,
     "session_healthy": true,
     "area": "ALEXANDRIA"
@@ -360,5 +360,21 @@
   "TITLE_danone light and free yoghur": {
     "price": 9,
     "ts": 1796317544
+  },
+  "ASIN_B08WJM7NZQ": {
+    "price": 28.5,
+    "ts": 1796325802
+  },
+  "PROD_B08WJM7NZQ": {
+    "price": 28.5,
+    "ts": 1796325802
+  },
+  "IMG_31Vd-62MwXL": {
+    "price": 28.5,
+    "ts": 1796325802
+  },
+  "TITLE_fuchs فرشاة فوكس انتردنت too": {
+    "price": 28.5,
+    "ts": 1796325802
   }
 }
