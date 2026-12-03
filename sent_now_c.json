@@ -276,7 +276,7 @@
     "cats_done": 16,
     "cats_total": 16,
     "items": 2145,
-    "sent": 4,
+    "sent": 3,
     "max_disc": 54,
     "session_healthy": true,
     "area": "ALEXANDRIA"
@@ -440,5 +440,53 @@
   "TITLE_temry whole chicken": {
     "price": 181,
     "ts": 1796316563
+  },
+  "ASIN_B0HGMRWSF3": {
+    "price": 121,
+    "ts": 1796317456
+  },
+  "PROD_B0HGMRWSF3": {
+    "price": 121,
+    "ts": 1796317456
+  },
+  "IMG_515GB0EjdvL": {
+    "price": 121,
+    "ts": 1796317456
+  },
+  "TITLE_mafaza argentinian marinated": {
+    "price": 121,
+    "ts": 1796317456
+  },
+  "ASIN_B0G3VN22VP": {
+    "price": 24.25,
+    "ts": 1796317549
+  },
+  "PROD_B0G3VN22VP": {
+    "price": 24.25,
+    "ts": 1796317549
+  },
+  "IMG_311UlFMEyCL": {
+    "price": 24.25,
+    "ts": 1796317549
+  },
+  "TITLE_fresh pick cucumber": {
+    "price": 24.25,
+    "ts": 1796317549
+  },
+  "ASIN_B09GLJCS3H": {
+    "price": 28,
+    "ts": 1796317552
+  },
+  "PROD_B09GLJCS3H": {
+    "price": 28,
+    "ts": 1796317552
+  },
+  "IMG_21FOoCsWYqL": {
+    "price": 28,
+    "ts": 1796317552
+  },
+  "TITLE_fresh roots mixed peppers": {
+    "price": 28,
+    "ts": 1796317552
   }
 }
