@@ -147,8 +147,8 @@
     "group": "b",
     "cats_done": 17,
     "cats_total": 17,
-    "items": 1766,
-    "sent": 0,
+    "items": 1764,
+    "sent": 4,
     "max_disc": 82,
     "session_healthy": true,
     "area": "ALEXANDRIA"
@@ -376,5 +376,69 @@
   "TITLE_fuchs فرشاة فوكس انتردنت too": {
     "price": 28.5,
     "ts": 1796325802
+  },
+  "ASIN_B0FWKKH8CC": {
+    "price": 19,
+    "ts": 1796328131
+  },
+  "PROD_B0FWKKH8CC": {
+    "price": 19,
+    "ts": 1796328131
+  },
+  "IMG_41uquiAQMHL": {
+    "price": 19,
+    "ts": 1796328131
+  },
+  "TITLE_زبادي يوناني بالفراولة من يو": {
+    "price": 19,
+    "ts": 1796328131
+  },
+  "ASIN_B0GMWG1BSW": {
+    "price": 33,
+    "ts": 1796328391
+  },
+  "PROD_B0GMWG1BSW": {
+    "price": 33,
+    "ts": 1796328391
+  },
+  "IMG_41LMMTLuYTL": {
+    "price": 33,
+    "ts": 1796328391
+  },
+  "TITLE_خبز شعير الشام من تنور، 7 قط": {
+    "price": 33,
+    "ts": 1796328391
+  },
+  "ASIN_B0GMWTTM3J": {
+    "price": 33,
+    "ts": 1796328394
+  },
+  "PROD_B0GMWTTM3J": {
+    "price": 33,
+    "ts": 1796328394
+  },
+  "IMG_31-tcniBsiL": {
+    "price": 33,
+    "ts": 1796328394
+  },
+  "TITLE_خبز الشوفان من تنور، 7 قطع h": {
+    "price": 33,
+    "ts": 1796328394
+  },
+  "ASIN_B0GMWQ4C9Y": {
+    "price": 33,
+    "ts": 1796328396
+  },
+  "PROD_B0GMWQ4C9Y": {
+    "price": 33,
+    "ts": 1796328396
+  },
+  "IMG_41CCLJdLa0L": {
+    "price": 33,
+    "ts": 1796328396
+  },
+  "TITLE_خبز اعشاب الشام من تنور، 5 ق": {
+    "price": 33,
+    "ts": 1796328396
   }
 }
