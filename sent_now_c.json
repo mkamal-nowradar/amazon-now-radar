@@ -273,11 +273,11 @@
   },
   "__LAST_STATS__": {
     "group": "c",
-    "cats_done": 9,
-    "cats_total": 9,
-    "items": 1761,
+    "cats_done": 8,
+    "cats_total": 8,
+    "items": 1616,
     "sent": 0,
-    "max_disc": 54,
+    "max_disc": 52,
     "session_healthy": true,
     "area": "ALEXANDRIA"
   },
