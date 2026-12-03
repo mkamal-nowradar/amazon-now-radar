@@ -35,7 +35,7 @@ NO_REPEAT_KEYWORDS = []
 
 MAX_RUN_SECONDS = int((os.environ.get("MAX_RUN_SECONDS") or "1140").strip())
 AUTO_DISCOVER_EXTRA_LINKS = True
-MAX_SCROLL_STEPS = 40
+MAX_SCROLL_STEPS = 60
 
 STATE_FILE = f"sent_now_{SCAN_GROUP}.json" if SCAN_GROUP in ("a", "b", "c") else "sent_now.json"
 QC_BRAND = "sAuWWBROaG"
@@ -1051,6 +1051,8 @@ def main():
 
                     target_stagnant = 2 if len(all_items) < 15 else 5
                     if stagnant >= target_stagnant and len(all_items) > 0:
+                        break
+                    if len(all_items) == 0 and scroll_steps >= 3:
                         break
 
                 SEEN_PRODS.update(all_items.keys())
