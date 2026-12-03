@@ -147,8 +147,8 @@
     "group": "b",
     "cats_done": 17,
     "cats_total": 17,
-    "items": 1774,
-    "sent": 0,
+    "items": 1771,
+    "sent": 6,
     "max_disc": 82,
     "session_healthy": true,
     "area": "ALEXANDRIA"
@@ -232,5 +232,101 @@
   "TITLE_feba balsam plus sensitive d": {
     "price": 47.25,
     "ts": 1796278198
+  },
+  "ASIN_B0G1YBVGHL": {
+    "price": 12,
+    "ts": 1796316345
+  },
+  "PROD_B0G1YBVGHL": {
+    "price": 12,
+    "ts": 1796316345
+  },
+  "IMG_31UCCLJKgqL": {
+    "price": 12,
+    "ts": 1796316345
+  },
+  "TITLE_activia fresh yoghurt": {
+    "price": 12,
+    "ts": 1796316345
+  },
+  "ASIN_B0G1Z8JW86": {
+    "price": 9,
+    "ts": 1796316347
+  },
+  "PROD_B0G1Z8JW86": {
+    "price": 9,
+    "ts": 1796316347
+  },
+  "IMG_41jfWgunPvL": {
+    "price": 9,
+    "ts": 1796316347
+  },
+  "TITLE_burger flavored creamy chees": {
+    "price": 9,
+    "ts": 1796316347
+  },
+  "ASIN_B00XHWQTGM": {
+    "price": 15,
+    "ts": 1796316401
+  },
+  "PROD_B00XHWQTGM": {
+    "price": 15,
+    "ts": 1796316401
+  },
+  "IMG_51ilsybbBuL": {
+    "price": 15,
+    "ts": 1796316401
+  },
+  "TITLE_rich bake lebanese bread": {
+    "price": 15,
+    "ts": 1796316401
+  },
+  "ASIN_B0H7534FWR": {
+    "price": 35,
+    "ts": 1796316404
+  },
+  "PROD_B0H7534FWR": {
+    "price": 35,
+    "ts": 1796316404
+  },
+  "IMG_41KzjtOji2L": {
+    "price": 35,
+    "ts": 1796316404
+  },
+  "TITLE_rich bake barley tannour bre": {
+    "price": 35,
+    "ts": 1796316404
+  },
+  "ASIN_B0GMWVFTSD": {
+    "price": 31,
+    "ts": 1796316405
+  },
+  "PROD_B0GMWVFTSD": {
+    "price": 31,
+    "ts": 1796316405
+  },
+  "IMG_41-UIwCsKYL": {
+    "price": 31,
+    "ts": 1796316405
+  },
+  "TITLE_tanour el sham bread": {
+    "price": 31,
+    "ts": 1796316405
+  },
+  "ASIN_B0GMWXH9BL": {
+    "price": 31,
+    "ts": 1796316407
+  },
+  "PROD_B0GMWXH9BL": {
+    "price": 31,
+    "ts": 1796316407
+  },
+  "IMG_41GRddKyLhL": {
+    "price": 31,
+    "ts": 1796316407
+  },
+  "TITLE_tanour el sham chia bread": {
+    "price": 31,
+    "ts": 1796316407
   }
 }
