@@ -24,12 +24,24 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-${{ runner.os }}-amazonbot-v1
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
           pip install playwright aiogram requests
-          playwright install chromium
-          playwright install-deps chromium
+
+      - name: Install Playwright (bounded retry)
+        run: |
+          ok=0
+          for i in 1 2 3; do
+            if timeout 240 playwright install --with-deps chromium; then ok=1; break; fi
+            echo "playwright install attempt $i failed or timed out"; sleep 5
+          done
+          [ "$ok" = 1 ] || exit 1
 
       - name: Run Amazon Deals Radar
         env:
