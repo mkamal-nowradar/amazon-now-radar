@@ -369,10 +369,10 @@
   },
   "__LAST_STATS__": {
     "group": "a",
-    "cats_done": 9,
-    "cats_total": 9,
-    "items": 1515,
-    "sent": 2,
+    "cats_done": 10,
+    "cats_total": 10,
+    "items": 1605,
+    "sent": 1,
     "max_disc": 82,
     "session_healthy": true,
     "area": "OTHER"
@@ -424,5 +424,21 @@
   "TITLE_puvana pet natural water 600": {
     "price": 150,
     "ts": 1796258089
+  },
+  "ASIN_B08WJLGJRY": {
+    "price": 36.75,
+    "ts": 1796259048
+  },
+  "PROD_B08WJLGJRY": {
+    "price": 36.75,
+    "ts": 1796259048
+  },
+  "IMG_318Z-tOAJGL": {
+    "price": 36.75,
+    "ts": 1796259048
+  },
+  "TITLE_amanda milano lip balm with ": {
+    "price": 36.75,
+    "ts": 1796259048
   }
 }
