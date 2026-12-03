@@ -369,13 +369,13 @@
   },
   "__LAST_STATS__": {
     "group": "a",
-    "cats_done": 10,
+    "cats_done": 3,
     "cats_total": 10,
-    "items": 1604,
+    "items": 389,
     "sent": 0,
-    "max_disc": 82,
-    "session_healthy": true,
-    "area": "OTHER"
+    "max_disc": 43,
+    "session_healthy": false,
+    "area": "ALEXANDRIA"
   },
   "ASIN_B01M9C0P9Z": {
     "price": 120,
@@ -440,5 +440,6 @@
   "TITLE_amanda milano lip balm with ": {
     "price": 36.75,
     "ts": 1796259048
-  }
+  },
+  "__COOKIE_ALERT_TS__": 1796260920
 }
