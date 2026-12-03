@@ -74,6 +74,30 @@ NOW_TARGETS = [
     ("بحث ناو: Cadbury", f"https://www.amazon.eg/tez/browse/search?qcbrand={QC_BRAND}&searchKeyword=Cadbury"),
     ("بحث ناو: Trets", f"https://www.amazon.eg/tez/browse/search?qcbrand={QC_BRAND}&searchKeyword=Trets"),
     ("بحث ناو: Tide", f"https://www.amazon.eg/tez/browse/search?qcbrand={QC_BRAND}&searchKeyword=Tide"),
+    ("قسم ناو (215021807031)", f"https://www.amazon.eg/tez/browse/explore/category?qcbrand={QC_BRAND}&nodeId=215021807031"),
+    ("قسم ناو (215021827031)", f"https://www.amazon.eg/tez/browse/explore/category?qcbrand={QC_BRAND}&nodeId=215021827031"),
+    ("قسم ناو (223612209031)", f"https://www.amazon.eg/tez/browse/explore/category?qcbrand={QC_BRAND}&nodeId=223612209031"),
+    ("بحث ناو: Pepsi", f"https://www.amazon.eg/tez/browse/search?qcbrand={QC_BRAND}&searchKeyword=Pepsi"),
+    ("بحث ناو: Juhayna", f"https://www.amazon.eg/tez/browse/search?qcbrand={QC_BRAND}&searchKeyword=Juhayna"),
+    ("بحث ناو: Persil", f"https://www.amazon.eg/tez/browse/search?qcbrand={QC_BRAND}&searchKeyword=Persil"),
+    ("بحث ناو: Pampers", f"https://www.amazon.eg/tez/browse/search?qcbrand={QC_BRAND}&searchKeyword=Pampers"),
+    ("بحث ناو: Nescafe", f"https://www.amazon.eg/tez/browse/search?qcbrand={QC_BRAND}&searchKeyword=Nescafe"),
+    ("بحث ناو: Lipton", f"https://www.amazon.eg/tez/browse/search?qcbrand={QC_BRAND}&searchKeyword=Lipton"),
+    ("بحث ناو: Indomie", f"https://www.amazon.eg/tez/browse/search?qcbrand={QC_BRAND}&searchKeyword=Indomie"),
+    ("بحث ناو: Dettol", f"https://www.amazon.eg/tez/browse/search?qcbrand={QC_BRAND}&searchKeyword=Dettol"),
+    ("بحث ناو: Pantene", f"https://www.amazon.eg/tez/browse/search?qcbrand={QC_BRAND}&searchKeyword=Pantene"),
+    ("بحث ناو: Lays", f"https://www.amazon.eg/tez/browse/search?qcbrand={QC_BRAND}&searchKeyword=Lays"),
+    ("بحث ناو: Oreo", f"https://www.amazon.eg/tez/browse/search?qcbrand={QC_BRAND}&searchKeyword=Oreo"),
+    ("بحث ناو: Nestle", f"https://www.amazon.eg/tez/browse/search?qcbrand={QC_BRAND}&searchKeyword=Nestle"),
+    ("بحث ناو: Almarai", f"https://www.amazon.eg/tez/browse/search?qcbrand={QC_BRAND}&searchKeyword=Almarai"),
+    ("بحث ناو: Knorr", f"https://www.amazon.eg/tez/browse/search?qcbrand={QC_BRAND}&searchKeyword=Knorr"),
+    ("بحث ناو: Nivea", f"https://www.amazon.eg/tez/browse/search?qcbrand={QC_BRAND}&searchKeyword=Nivea"),
+    ("بحث ناو: Dove", f"https://www.amazon.eg/tez/browse/search?qcbrand={QC_BRAND}&searchKeyword=Dove"),
+    ("بحث ناو: Ariel", f"https://www.amazon.eg/tez/browse/search?qcbrand={QC_BRAND}&searchKeyword=Ariel"),
+    ("بحث ناو: Fairy", f"https://www.amazon.eg/tez/browse/search?qcbrand={QC_BRAND}&searchKeyword=Fairy"),
+    ("بحث ناو: Sunsilk", f"https://www.amazon.eg/tez/browse/search?qcbrand={QC_BRAND}&searchKeyword=Sunsilk"),
+    ("بحث ناو: Heinz", f"https://www.amazon.eg/tez/browse/search?qcbrand={QC_BRAND}&searchKeyword=Heinz"),
+    ("بحث ناو: Always", f"https://www.amazon.eg/tez/browse/search?qcbrand={QC_BRAND}&searchKeyword=Always"),
 ]
 
 META_KEYS = {
@@ -415,6 +439,7 @@ def parse_playwright_cookies(raw_json):
     return cleaned
 
 
+SEEN_PRODS = set()
 AREA_INFO = {}
 
 def check_area(page):
@@ -1001,7 +1026,9 @@ def main():
                 stagnant = 0
                 all_items = {}
 
+                scroll_steps = 0
                 for _ in range(MAX_SCROLL_STEPS):
+                    scroll_steps += 1
                     items = page.evaluate(EXTRACT_JS)
                     for it in items:
                         all_items[it["prodId"]] = it
@@ -1026,6 +1053,8 @@ def main():
                     if stagnant >= target_stagnant and len(all_items) > 0:
                         break
 
+                SEEN_PRODS.update(all_items.keys())
+                print(f"   🔎 SCROLL [{SCAN_GROUP.upper()}] {cat_name[:30]}: items={len(all_items)} steps={scroll_steps}/{MAX_SCROLL_STEPS} cap_hit={'YES' if scroll_steps >= MAX_SCROLL_STEPS else 'no'} unique_so_far={len(SEEN_PRODS)}")
                 if len(all_items) > 0:
                     sent_deals.pop("__COOKIE_ALERT_TS__", None)
 
