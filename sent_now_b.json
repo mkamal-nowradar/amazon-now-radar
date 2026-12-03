@@ -147,8 +147,8 @@
     "group": "b",
     "cats_done": 17,
     "cats_total": 17,
-    "items": 1745,
-    "sent": 0,
+    "items": 1747,
+    "sent": 1,
     "max_disc": 82,
     "session_healthy": true,
     "area": "ALEXANDRIA"
@@ -440,5 +440,21 @@
   "TITLE_خبز اعشاب الشام من تنور، 5 ق": {
     "price": 33,
     "ts": 1796328396
+  },
+  "ASIN_B07NDN8TWW": {
+    "price": 267.75,
+    "ts": 1796336804
+  },
+  "PROD_B07NDN8TWW": {
+    "price": 267.75,
+    "ts": 1796336804
+  },
+  "IMG_51LB5fVY8wL": {
+    "price": 267.75,
+    "ts": 1796336804
+  },
+  "TITLE_fogg scent intense many flow": {
+    "price": 267.75,
+    "ts": 1796336804
   }
 }
