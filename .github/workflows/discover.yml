@@ -1,0 +1,45 @@
+name: discover-now
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      AMAZON_COOKIES: ${{ secrets.AMAZON_COOKIES }}
+      NOW_TELEGRAM_TOKEN: ""
+      NOW_CHAT_ID: ""
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Cache Playwright browsers
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: pw-${{ runner.os }}-${{ hashFiles('requirements.txt') }}
+      - name: Install Playwright (bounded retry)
+        run: |
+          ok=0
+          for i in 1 2 3; do
+            if timeout 240 playwright install --with-deps chromium; then ok=1; break; fi
+            sleep 5
+          done
+          [ "$ok" = 1 ] || exit 1
+      - name: Discover categories (read only)
+        run: python discover_now.py
+      - name: Save result
+        if: ${{ always() }}
+        run: |
+          git config user.name "radar-bot"
+          git config user.email "radar-bot@users.noreply.github.com"
+          git add -f discover_now_out.json 2>/dev/null || true
+          if ! git diff --cached --quiet; then
+            git commit -qm "discover result"
+            for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 3; done
+          fi
