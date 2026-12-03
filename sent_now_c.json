@@ -275,8 +275,8 @@
     "group": "c",
     "cats_done": 16,
     "cats_total": 16,
-    "items": 2150,
-    "sent": 0,
+    "items": 2145,
+    "sent": 4,
     "max_disc": 54,
     "session_healthy": true,
     "area": "ALEXANDRIA"
@@ -376,5 +376,69 @@
   "TITLE_pepsi fizz soft drink": {
     "price": 24.96,
     "ts": 1796278144
+  },
+  "ASIN_B0G1ZGCNK9": {
+    "price": 25,
+    "ts": 1796316416
+  },
+  "PROD_B0G1ZGCNK9": {
+    "price": 25,
+    "ts": 1796316416
+  },
+  "IMG_31-0GG4zTeL": {
+    "price": 25,
+    "ts": 1796316416
+  },
+  "TITLE_mafa mixed capsicum 500 gm": {
+    "price": 25,
+    "ts": 1796316416
+  },
+  "ASIN_B0G1Z7XK4C": {
+    "price": 104,
+    "ts": 1796316559
+  },
+  "PROD_B0G1Z7XK4C": {
+    "price": 104,
+    "ts": 1796316559
+  },
+  "IMG_51GaRm+ODYL": {
+    "price": 104,
+    "ts": 1796316559
+  },
+  "TITLE_temry chicken wings": {
+    "price": 104,
+    "ts": 1796316559
+  },
+  "ASIN_B0FX2VDZC5": {
+    "price": 262,
+    "ts": 1796316561
+  },
+  "PROD_B0FX2VDZC5": {
+    "price": 262,
+    "ts": 1796316561
+  },
+  "IMG_51YZncFGNTL": {
+    "price": 262,
+    "ts": 1796316561
+  },
+  "TITLE_temry chicken fillet": {
+    "price": 262,
+    "ts": 1796316561
+  },
+  "ASIN_B0FX2TKVBF": {
+    "price": 181,
+    "ts": 1796316563
+  },
+  "PROD_B0FX2TKVBF": {
+    "price": 181,
+    "ts": 1796316563
+  },
+  "IMG_41RnyboEvSL": {
+    "price": 181,
+    "ts": 1796316563
+  },
+  "TITLE_temry whole chicken": {
+    "price": 181,
+    "ts": 1796316563
   }
 }
