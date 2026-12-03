@@ -147,8 +147,8 @@
     "group": "b",
     "cats_done": 17,
     "cats_total": 17,
-    "items": 1771,
-    "sent": 6,
+    "items": 1767,
+    "sent": 2,
     "max_disc": 82,
     "session_healthy": true,
     "area": "ALEXANDRIA"
@@ -328,5 +328,37 @@
   "TITLE_tanour el sham chia bread": {
     "price": 31,
     "ts": 1796316407
+  },
+  "ASIN_B0FWKMP9KV": {
+    "price": 24,
+    "ts": 1796317329
+  },
+  "PROD_B0FWKMP9KV": {
+    "price": 24,
+    "ts": 1796317329
+  },
+  "IMG_41w5VCwsSXL": {
+    "price": 24,
+    "ts": 1796317329
+  },
+  "TITLE_yopolis greek yoghurt": {
+    "price": 24,
+    "ts": 1796317329
+  },
+  "ASIN_B0G1YRLNY9": {
+    "price": 9,
+    "ts": 1796317544
+  },
+  "PROD_B0G1YRLNY9": {
+    "price": 9,
+    "ts": 1796317544
+  },
+  "IMG_51YXl00mt4L": {
+    "price": 9,
+    "ts": 1796317544
+  },
+  "TITLE_danone light and free yoghur": {
+    "price": 9,
+    "ts": 1796317544
   }
 }
