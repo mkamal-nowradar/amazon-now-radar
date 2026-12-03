@@ -275,8 +275,8 @@
     "group": "c",
     "cats_done": 16,
     "cats_total": 16,
-    "items": 2127,
-    "sent": 0,
+    "items": 2126,
+    "sent": 1,
     "max_disc": 54,
     "session_healthy": true,
     "area": "ALEXANDRIA"
@@ -488,5 +488,21 @@
   "TITLE_fresh roots mixed peppers": {
     "price": 28,
     "ts": 1796317552
+  },
+  "ASIN_B0FWCTZ8FT": {
+    "price": 26.5,
+    "ts": 1796339164
+  },
+  "PROD_B0FWCTZ8FT": {
+    "price": 26.5,
+    "ts": 1796339164
+  },
+  "IMG_31xwdSo0xXL": {
+    "price": 26.5,
+    "ts": 1796339164
+  },
+  "TITLE_agrovate fresh broccoli": {
+    "price": 26.5,
+    "ts": 1796339164
   }
 }
