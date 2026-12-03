@@ -438,9 +438,10 @@ def check_area(page):
     else:
         bucket = "NOT_FOUND"
     AREA_INFO = {"bucket": bucket}
-    _lines = [x.strip() for x in txt.splitlines() if x.strip()]
-    _loc = _lines[-1][:30] if len(_lines) > 1 else "-"
-    print(f"AREA CHECK [{SCAN_GROUP.upper()}]: {bucket} (header_len={len(txt)}, lines={len(_lines)}, location_line={_loc})")
+    import re as _re
+    _safe = _re.sub(r"(?i)mohamed|muhammed|mohammed|kamal|محمد|كمال", "<name>", txt)
+    _safe = _re.sub(r"\d", "#", _safe).replace("\n", " | ")[:60]
+    print(f"AREA CHECK [{SCAN_GROUP.upper()}]: {bucket} (header_len={len(txt)}, text={_safe})")
 
 def warmup_session(page):
     try:
