@@ -236,6 +236,7 @@ def save_stats(stats_dict, sent_deals=None):
                         sent_deals[mk] = shared[mk]
             except Exception:
                 pass
+        stats_dict["area"] = AREA_INFO.get("bucket", "NOT_CHECKED")
         sent_deals["__LAST_STATS__"] = stats_dict
         save_sent(sent_deals)
 
@@ -413,6 +414,31 @@ def parse_playwright_cookies(raw_json):
         cleaned.append(item)
     return cleaned
 
+
+AREA_INFO = {}
+
+def check_area(page):
+    """Read the delivery location shown by amazon.eg and print only a safe label (logs are public)."""
+    global AREA_INFO
+    txt = ""
+    try:
+        txt = page.evaluate(
+            "() => { const s = ['#glow-ingress-block','#nav-global-location-slot','#nav-global-location-popover-link','[id*=glow-ingress]','[data-csa-c-content-id*=location]']; "
+            "for (const q of s) { const e = document.querySelector(q); if (e && e.innerText && e.innerText.trim()) return e.innerText.trim(); } return ''; }"
+        ) or ""
+    except Exception:
+        txt = ""
+    low = txt.lower()
+    if any(k in low for k in ("alexandria", "الإسكندرية", "الاسكندرية", "اسكندرية", "إسكندرية")):
+        bucket = "ALEXANDRIA"
+    elif any(k in low for k in ("cairo", "القاهرة", "giza", "الجيزة", "maadi", "المعادي")):
+        bucket = "CAIRO_OR_GIZA"
+    elif txt:
+        bucket = "OTHER"
+    else:
+        bucket = "NOT_FOUND"
+    AREA_INFO = {"bucket": bucket}
+    print(f"AREA CHECK [{SCAN_GROUP.upper()}]: {bucket} (header_len={len(txt)})")
 
 def warmup_session(page):
     try:
@@ -884,6 +910,7 @@ def main():
 
         no_repeat_asins = build_no_repeat_asins(page)
         warmup_session(page)
+        check_area(page)
 
         combined_targets = list(targets)
         if AUTO_DISCOVER_EXTRA_LINKS:
