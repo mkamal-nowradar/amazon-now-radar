@@ -275,10 +275,11 @@
     "group": "c",
     "cats_done": 8,
     "cats_total": 8,
-    "items": 1789,
+    "items": 1597,
     "sent": 0,
-    "max_disc": 53,
-    "session_healthy": true
+    "max_disc": 52,
+    "session_healthy": true,
+    "area": "OTHER"
   },
   "ASIN_B01BUEK1OE": {
     "price": 15,
