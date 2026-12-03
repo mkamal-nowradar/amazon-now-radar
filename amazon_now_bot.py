@@ -429,7 +429,7 @@ def check_area(page):
     except Exception:
         txt = ""
     low = txt.lower()
-    if any(k in low for k in ("alexandria", "الإسكندرية", "الاسكندرية", "اسكندرية", "إسكندرية")):
+    if any(k in low for k in ("alexandria", "الإسكندرية", "الاسكندرية", "اسكندرية", "إسكندرية", "alex", "el-raml", "el raml", "raml", "الرمل", "smouha", "سموحة", "montaza", "المنتزه", "mandara", "المندرة", "sidi gaber", "سيدي جابر", "san stefano", "سان ستيفانو", "miami", "ميامي", "agami", "العجمي", "borg el arab", "برج العرب", "sporting", "سبورتنج", "gleem", "جليم", "stanley", "ستانلي", "bolkly", "بولكلي", "roushdy", "رشدي", "ibrahimia", "الإبراهيمية", "camp caesar", "كامب شيزار", "maamoura", "المعمورة", "mansheya", "المنشية", "attarin", "العطارين", "moharam bek", "محرم بك", "karmouz", "كرموز", "labban", "اللبان", "amreya", "العامرية", "abu qir", "أبو قير", "ابو قير")):
         bucket = "ALEXANDRIA"
     elif any(k in low for k in ("cairo", "القاهرة", "giza", "الجيزة", "maadi", "المعادي")):
         bucket = "CAIRO_OR_GIZA"
