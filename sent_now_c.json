@@ -273,12 +273,12 @@
   },
   "__LAST_STATS__": {
     "group": "c",
-    "cats_done": 0,
-    "cats_total": 8,
-    "items": 0,
-    "sent": 0,
-    "max_disc": 0,
-    "session_healthy": false,
+    "cats_done": 9,
+    "cats_total": 9,
+    "items": 1809,
+    "sent": 2,
+    "max_disc": 58,
+    "session_healthy": true,
     "area": "ALEXANDRIA"
   },
   "ASIN_B01BUEK1OE": {
@@ -313,5 +313,36 @@
     "price": 155,
     "ts": 1796251112
   },
-  "__COOKIE_ALERT_TS__": 1796261477
+  "ASIN_B08WJNNKC5": {
+    "price": 39.9,
+    "ts": 1796262200
+  },
+  "PROD_B08WJNNKC5": {
+    "price": 39.9,
+    "ts": 1796262200
+  },
+  "IMG_31NyW3drEqL": {
+    "price": 39.9,
+    "ts": 1796262200
+  },
+  "TITLE_maxell waves oud air freshen": {
+    "price": 39.9,
+    "ts": 1796262200
+  },
+  "ASIN_B08X65P9S4": {
+    "price": 39.9,
+    "ts": 1796262202
+  },
+  "PROD_B08X65P9S4": {
+    "price": 39.9,
+    "ts": 1796262202
+  },
+  "IMG_31Vn0wepSwL": {
+    "price": 39.9,
+    "ts": 1796262202
+  },
+  "TITLE_maxell luxury air freshener ": {
+    "price": 39.9,
+    "ts": 1796262202
+  }
 }
