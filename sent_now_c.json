@@ -276,8 +276,8 @@
     "group": "c",
     "cats_done": 16,
     "cats_total": 16,
-    "items": 2153,
-    "sent": 0,
+    "items": 2164,
+    "sent": 1,
     "max_disc": 54,
     "session_healthy": true,
     "area": "ALEXANDRIA"
@@ -505,5 +505,21 @@
   "TITLE_agrovate fresh broccoli": {
     "price": 26.5,
     "ts": 1796339164
+  },
+  "ASIN_B0CST4N2N7": {
+    "price": 158.97,
+    "ts": 1796361118
+  },
+  "PROD_B0CST4N2N7": {
+    "price": 158.97,
+    "ts": 1796361118
+  },
+  "IMG_41MU2Ma5LGL": {
+    "price": 158.97,
+    "ts": 1796361118
+  },
+  "TITLE_sunsilk collagen blends sulf": {
+    "price": 158.97,
+    "ts": 1796361118
   }
 }
