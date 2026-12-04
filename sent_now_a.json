@@ -66,19 +66,19 @@
   },
   "ASIN_B07YP1DG5T": {
     "price": 112,
-    "ts": 1796361899
+    "ts": 1796363084
   },
   "PROD_B07YP1DG5T": {
     "price": 112,
-    "ts": 1796361899
+    "ts": 1796363084
   },
   "IMG_41hz1q1BP7L": {
     "price": 112,
-    "ts": 1796361899
+    "ts": 1796363084
   },
   "TITLE_flying goose sriracha hot ch": {
     "price": 112,
-    "ts": 1796361899
+    "ts": 1796363084
   },
   "ASIN_B08WJKLXG7": {
     "price": 40,
@@ -372,8 +372,8 @@
     "group": "a",
     "cats_done": 17,
     "cats_total": 17,
-    "items": 1907,
-    "sent": 2,
+    "items": 1919,
+    "sent": 3,
     "max_disc": 82,
     "session_healthy": true,
     "area": "ALEXANDRIA"
@@ -444,19 +444,19 @@
   },
   "ASIN_B0BVBQN7WN": {
     "price": 15.75,
-    "ts": 1796362209
+    "ts": 1796363387
   },
   "PROD_B0BVBQN7WN": {
     "price": 15.75,
-    "ts": 1796362209
+    "ts": 1796363387
   },
   "IMG_51kf3JsjO1L": {
     "price": 15.75,
-    "ts": 1796362209
+    "ts": 1796363387
   },
   "TITLE_knorr hawawshi mix": {
     "price": 15.75,
-    "ts": 1796362209
+    "ts": 1796363387
   },
   "ASIN_B0G3VN22VP": {
     "price": 24.25,
@@ -537,5 +537,21 @@
   "TITLE_bobana berry spa salt scrub ": {
     "price": 36.21,
     "ts": 1796360770
+  },
+  "ASIN_B07QZNNQZ2": {
+    "price": 18.38,
+    "ts": 1796363086
+  },
+  "PROD_B07QZNNQZ2": {
+    "price": 18.38,
+    "ts": 1796363086
+  },
+  "IMG_41Ki9JyzHPL": {
+    "price": 18.38,
+    "ts": 1796363086
+  },
+  "TITLE_cooks salt 700g": {
+    "price": 18.38,
+    "ts": 1796363086
   }
 }
