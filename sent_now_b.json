@@ -147,7 +147,7 @@
     "group": "b",
     "cats_done": 17,
     "cats_total": 17,
-    "items": 1739,
+    "items": 1738,
     "sent": 0,
     "max_disc": 82,
     "session_healthy": true,
@@ -456,5 +456,6 @@
   "TITLE_fogg scent intense many flow": {
     "price": 267.75,
     "ts": 1796336804
-  }
+  },
+  "__LAST_TG_UPDATE_ID__": 464676303
 }
