@@ -276,8 +276,8 @@
     "group": "c",
     "cats_done": 16,
     "cats_total": 16,
-    "items": 2103,
-    "sent": 0,
+    "items": 2105,
+    "sent": 1,
     "max_disc": 54,
     "session_healthy": true,
     "area": "ALEXANDRIA"
@@ -537,5 +537,21 @@
   "TITLE_fine kitchen tissue paper su": {
     "price": 40.5,
     "ts": 1796366827
+  },
+  "ASIN_B0FM8C7GXW": {
+    "price": 92.63,
+    "ts": 1796415990
+  },
+  "PROD_B0FM8C7GXW": {
+    "price": 92.63,
+    "ts": 1796415990
+  },
+  "IMG_31fjQuSETXL": {
+    "price": 92.63,
+    "ts": 1796415990
+  },
+  "TITLE_frida air freshner rose gold": {
+    "price": 92.63,
+    "ts": 1796415990
   }
 }
