@@ -66,19 +66,19 @@
   },
   "ASIN_B07YP1DG5T": {
     "price": 112,
-    "ts": 1796359493
+    "ts": 1796360698
   },
   "PROD_B07YP1DG5T": {
     "price": 112,
-    "ts": 1796359493
+    "ts": 1796360698
   },
   "IMG_41hz1q1BP7L": {
     "price": 112,
-    "ts": 1796359493
+    "ts": 1796360698
   },
   "TITLE_flying goose sriracha hot ch": {
     "price": 112,
-    "ts": 1796359493
+    "ts": 1796360698
   },
   "ASIN_B08WJKLXG7": {
     "price": 40,
@@ -372,8 +372,8 @@
     "group": "a",
     "cats_done": 17,
     "cats_total": 17,
-    "items": 1885,
-    "sent": 2,
+    "items": 1899,
+    "sent": 3,
     "max_disc": 82,
     "session_healthy": true,
     "area": "ALEXANDRIA"
@@ -444,19 +444,19 @@
   },
   "ASIN_B0BVBQN7WN": {
     "price": 15.75,
-    "ts": 1796359797
+    "ts": 1796361010
   },
   "PROD_B0BVBQN7WN": {
     "price": 15.75,
-    "ts": 1796359797
+    "ts": 1796361010
   },
   "IMG_51kf3JsjO1L": {
     "price": 15.75,
-    "ts": 1796359797
+    "ts": 1796361010
   },
   "TITLE_knorr hawawshi mix": {
     "price": 15.75,
-    "ts": 1796359797
+    "ts": 1796361010
   },
   "ASIN_B0G3VN22VP": {
     "price": 24.25,
@@ -521,5 +521,21 @@
   "TITLE_faber castell textliner high": {
     "price": 45,
     "ts": 1796322490
+  },
+  "ASIN_B07LBSH6B2": {
+    "price": 36.21,
+    "ts": 1796360770
+  },
+  "PROD_B07LBSH6B2": {
+    "price": 36.21,
+    "ts": 1796360770
+  },
+  "IMG_31l4yxYgCiL": {
+    "price": 36.21,
+    "ts": 1796360770
+  },
+  "TITLE_bobana berry spa salt scrub ": {
+    "price": 36.21,
+    "ts": 1796360770
   }
 }
