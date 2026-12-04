@@ -1,0 +1,27 @@
+name: instashop-probe
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Plain HTTP fetch
+        run: |
+          pip install -q requests
+          python instashop_probe.py http
+      - name: Install Chromium
+        run: |
+          pip install -q playwright
+          playwright install --with-deps chromium
+      - name: Browser fetch headed under xvfb
+        run: xvfb-run -a python instashop_probe.py browser
