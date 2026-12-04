@@ -276,8 +276,8 @@
     "group": "c",
     "cats_done": 16,
     "cats_total": 16,
-    "items": 2186,
-    "sent": 0,
+    "items": 2184,
+    "sent": 1,
     "max_disc": 54,
     "session_healthy": true,
     "area": "ALEXANDRIA"
@@ -521,5 +521,21 @@
   "TITLE_sunsilk collagen blends sulf": {
     "price": 158.97,
     "ts": 1796361118
+  },
+  "ASIN_B07G8LX535": {
+    "price": 40.5,
+    "ts": 1796366827
+  },
+  "PROD_B07G8LX535": {
+    "price": 40.5,
+    "ts": 1796366827
+  },
+  "IMG_51wty1M0aTL": {
+    "price": 40.5,
+    "ts": 1796366827
+  },
+  "TITLE_fine kitchen tissue paper su": {
+    "price": 40.5,
+    "ts": 1796366827
   }
 }
