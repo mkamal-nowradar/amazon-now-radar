@@ -1,4 +1,5 @@
 {
+  "__LAST_TG_UPDATE_ID__": 464676303,
   "ASIN_B0HMNCDK5Y": {
     "price": 45,
     "ts": 1796243049
@@ -275,7 +276,7 @@
     "group": "c",
     "cats_done": 16,
     "cats_total": 16,
-    "items": 2134,
+    "items": 2131,
     "sent": 0,
     "max_disc": 54,
     "session_healthy": true,
@@ -504,6 +505,5 @@
   "TITLE_agrovate fresh broccoli": {
     "price": 26.5,
     "ts": 1796339164
-  },
-  "__LAST_TG_UPDATE_ID__": 464676303
+  }
 }
