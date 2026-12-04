@@ -66,19 +66,19 @@
   },
   "ASIN_B07YP1DG5T": {
     "price": 112,
-    "ts": 1796384683
+    "ts": 1796385891
   },
   "PROD_B07YP1DG5T": {
     "price": 112,
-    "ts": 1796384683
+    "ts": 1796385891
   },
   "IMG_41hz1q1BP7L": {
     "price": 112,
-    "ts": 1796384683
+    "ts": 1796385891
   },
   "TITLE_flying goose sriracha hot ch": {
     "price": 112,
-    "ts": 1796384683
+    "ts": 1796385891
   },
   "ASIN_B08WJKLXG7": {
     "price": 40,
@@ -372,8 +372,8 @@
     "group": "a",
     "cats_done": 17,
     "cats_total": 17,
-    "items": 1903,
-    "sent": 2,
+    "items": 1898,
+    "sent": 3,
     "max_disc": 82,
     "session_healthy": true,
     "area": "ALEXANDRIA"
@@ -444,19 +444,19 @@
   },
   "ASIN_B0BVBQN7WN": {
     "price": 15.75,
-    "ts": 1796384978
+    "ts": 1796386190
   },
   "PROD_B0BVBQN7WN": {
     "price": 15.75,
-    "ts": 1796384978
+    "ts": 1796386190
   },
   "IMG_51kf3JsjO1L": {
     "price": 15.75,
-    "ts": 1796384978
+    "ts": 1796386190
   },
   "TITLE_knorr hawawshi mix": {
     "price": 15.75,
-    "ts": 1796384978
+    "ts": 1796386190
   },
   "ASIN_B0G3VN22VP": {
     "price": 24.25,
@@ -553,5 +553,21 @@
   "TITLE_cooks salt 700g": {
     "price": 18.38,
     "ts": 1796363086
+  },
+  "ASIN_B07Y8JTWT3": {
+    "price": 36.21,
+    "ts": 1796385959
+  },
+  "PROD_B07Y8JTWT3": {
+    "price": 36.21,
+    "ts": 1796385959
+  },
+  "IMG_31sFGfIG5WL": {
+    "price": 36.21,
+    "ts": 1796385959
+  },
+  "TITLE_bobana yogurt spa salt 300gm": {
+    "price": 36.21,
+    "ts": 1796385959
   }
 }
