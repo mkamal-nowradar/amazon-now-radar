@@ -372,8 +372,8 @@
     "group": "a",
     "cats_done": 17,
     "cats_total": 17,
-    "items": 1865,
-    "sent": 1,
+    "items": 1867,
+    "sent": 2,
     "max_disc": 82,
     "session_healthy": true,
     "area": "ALEXANDRIA"
@@ -444,19 +444,19 @@
   },
   "ASIN_B0BVBQN7WN": {
     "price": 15.75,
-    "ts": 1796435378
+    "ts": 1796436599
   },
   "PROD_B0BVBQN7WN": {
     "price": 15.75,
-    "ts": 1796435378
+    "ts": 1796436599
   },
   "IMG_51kf3JsjO1L": {
     "price": 15.75,
-    "ts": 1796435378
+    "ts": 1796436599
   },
   "TITLE_knorr hawawshi mix": {
     "price": 15.75,
-    "ts": 1796435378
+    "ts": 1796436599
   },
   "ASIN_B0G3VN22VP": {
     "price": 24.25,
@@ -569,5 +569,21 @@
   "TITLE_bobana yogurt spa salt 300gm": {
     "price": 36.21,
     "ts": 1796385959
+  },
+  "ASIN_B093G5FLP8": {
+    "price": 25,
+    "ts": 1796436436
+  },
+  "PROD_B093G5FLP8": {
+    "price": 25,
+    "ts": 1796436436
+  },
+  "IMG_41NmtS2Sl7L": {
+    "price": 25,
+    "ts": 1796436436
+  },
+  "TITLE_dobella basil seed drink": {
+    "price": 25,
+    "ts": 1796436436
   }
 }
