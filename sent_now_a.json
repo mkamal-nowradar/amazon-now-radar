@@ -66,15 +66,15 @@
   },
   "ASIN_B07YP1DG5T": {
     "price": 112,
-    "ts": 1796475876
+    "ts": 1796477074
   },
   "PROD_B07YP1DG5T": {
     "price": 112,
-    "ts": 1796475876
+    "ts": 1796477074
   },
   "IMG_41hz1q1BP7L": {
     "price": 112,
-    "ts": 1796475876
+    "ts": 1796477074
   },
   "TITLE_flying goose sriracha hot ch": {
     "price": 112,
@@ -372,7 +372,7 @@
     "group": "a",
     "cats_done": 17,
     "cats_total": 17,
-    "items": 1882,
+    "items": 1900,
     "sent": 2,
     "max_disc": 82,
     "session_healthy": true,
@@ -444,15 +444,15 @@
   },
   "ASIN_B0BVBQN7WN": {
     "price": 15.75,
-    "ts": 1796476178
+    "ts": 1796477387
   },
   "PROD_B0BVBQN7WN": {
     "price": 15.75,
-    "ts": 1796476178
+    "ts": 1796477387
   },
   "IMG_51kf3JsjO1L": {
     "price": 15.75,
-    "ts": 1796476178
+    "ts": 1796477387
   },
   "TITLE_knorr hawawshi mix": {
     "price": 15.75,
@@ -585,5 +585,13 @@
   "TITLE_dobella basil seed drink": {
     "price": 25,
     "ts": 1796436436
+  },
+  "TITLE_فلاينج جووز سريراتشا شيلى صو": {
+    "price": 112,
+    "ts": 1796477074
+  },
+  "TITLE_مزيج حواوشي كنور عبوة واحدة": {
+    "price": 15.75,
+    "ts": 1796477387
   }
 }
