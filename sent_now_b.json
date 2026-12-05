@@ -1,5 +1,5 @@
 {
-  "__LAST_TG_UPDATE_ID__": 464676303,
+  "__LAST_TG_UPDATE_ID__": 464676304,
   "ASIN_B08WJJHJQH": {
     "price": 42,
     "ts": 1796243140
@@ -148,7 +148,7 @@
     "group": "b",
     "cats_done": 17,
     "cats_total": 17,
-    "items": 1704,
+    "items": 1701,
     "sent": 0,
     "max_disc": 79,
     "session_healthy": true,
