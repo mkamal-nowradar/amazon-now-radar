@@ -276,8 +276,8 @@
     "group": "c",
     "cats_done": 16,
     "cats_total": 16,
-    "items": 2122,
-    "sent": 0,
+    "items": 2106,
+    "sent": 1,
     "max_disc": 55,
     "session_healthy": true,
     "area": "ALEXANDRIA"
@@ -553,5 +553,21 @@
   "TITLE_frida air freshner rose gold": {
     "price": 92.63,
     "ts": 1796415990
+  },
+  "ASIN_B0DWLXZZV5": {
+    "price": 31.5,
+    "ts": 1796518930
+  },
+  "PROD_B0DWLXZZV5": {
+    "price": 31.5,
+    "ts": 1796518930
+  },
+  "IMG_31rA1u4M0EL": {
+    "price": 31.5,
+    "ts": 1796518930
+  },
+  "TITLE_diva shower gel freshness sc": {
+    "price": 31.5,
+    "ts": 1796518930
   }
 }
