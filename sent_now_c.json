@@ -276,8 +276,8 @@
     "group": "c",
     "cats_done": 16,
     "cats_total": 16,
-    "items": 2172,
-    "sent": 0,
+    "items": 2171,
+    "sent": 1,
     "max_disc": 55,
     "session_healthy": true,
     "area": "ALEXANDRIA"
@@ -569,5 +569,21 @@
   "TITLE_diva shower gel freshness sc": {
     "price": 31.5,
     "ts": 1796518930
+  },
+  "ASIN_B0BF59SRF1": {
+    "price": 328.65,
+    "ts": 1796559720
+  },
+  "PROD_B0BF59SRF1": {
+    "price": 328.65,
+    "ts": 1796559720
+  },
+  "IMG_51Hlh3K2aaL": {
+    "price": 328.65,
+    "ts": 1796559720
+  },
+  "TITLE_pampers premium extra care t": {
+    "price": 328.65,
+    "ts": 1796559720
   }
 }
