@@ -66,19 +66,19 @@
   },
   "ASIN_B07YP1DG5T": {
     "price": 112,
-    "ts": 1796533484
+    "ts": 1796534675
   },
   "PROD_B07YP1DG5T": {
     "price": 112,
-    "ts": 1796533484
+    "ts": 1796534675
   },
   "IMG_41hz1q1BP7L": {
     "price": 112,
-    "ts": 1796533484
+    "ts": 1796534675
   },
   "TITLE_flying goose sriracha hot ch": {
     "price": 112,
-    "ts": 1796533484
+    "ts": 1796534675
   },
   "ASIN_B08WJKLXG7": {
     "price": 40,
@@ -372,8 +372,8 @@
     "group": "a",
     "cats_done": 17,
     "cats_total": 17,
-    "items": 1866,
-    "sent": 2,
+    "items": 1886,
+    "sent": 3,
     "max_disc": 82,
     "session_healthy": true,
     "area": "ALEXANDRIA"
@@ -444,19 +444,19 @@
   },
   "ASIN_B0BVBQN7WN": {
     "price": 15.75,
-    "ts": 1796533793
+    "ts": 1796534988
   },
   "PROD_B0BVBQN7WN": {
     "price": 15.75,
-    "ts": 1796533793
+    "ts": 1796534988
   },
   "IMG_51kf3JsjO1L": {
     "price": 15.75,
-    "ts": 1796533793
+    "ts": 1796534988
   },
   "TITLE_knorr hawawshi mix": {
     "price": 15.75,
-    "ts": 1796533793
+    "ts": 1796534988
   },
   "ASIN_B0G3VN22VP": {
     "price": 24.25,
@@ -593,5 +593,21 @@
   "TITLE_مزيج حواوشي كنور عبوة واحدة": {
     "price": 15.75,
     "ts": 1796515759
+  },
+  "ASIN_B0DY31TBNW": {
+    "price": 15.75,
+    "ts": 1796534746
+  },
+  "PROD_B0DY31TBNW": {
+    "price": 15.75,
+    "ts": 1796534746
+  },
+  "IMG_51IdO11JcoL": {
+    "price": 15.75,
+    "ts": 1796534746
+  },
+  "TITLE_exfoliating gloves 1pc skin ": {
+    "price": 15.75,
+    "ts": 1796534746
   }
 }
