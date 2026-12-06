@@ -149,7 +149,7 @@
     "cats_done": 17,
     "cats_total": 17,
     "items": 1759,
-    "sent": 0,
+    "sent": 1,
     "max_disc": 79,
     "session_healthy": true,
     "area": "ALEXANDRIA"
@@ -457,5 +457,21 @@
   "TITLE_fogg scent intense many flow": {
     "price": 267.75,
     "ts": 1796336804
+  },
+  "ASIN_B0BF59SRF1": {
+    "price": 328.65,
+    "ts": 1796559730
+  },
+  "PROD_B0BF59SRF1": {
+    "price": 328.65,
+    "ts": 1796559730
+  },
+  "IMG_51Hlh3K2aaL": {
+    "price": 328.65,
+    "ts": 1796559730
+  },
+  "TITLE_pampers premium extra care t": {
+    "price": 328.65,
+    "ts": 1796559730
   }
 }
