@@ -276,8 +276,8 @@
     "group": "c",
     "cats_done": 16,
     "cats_total": 16,
-    "items": 2163,
-    "sent": 0,
+    "items": 2157,
+    "sent": 1,
     "max_disc": 55,
     "session_healthy": true,
     "area": "ALEXANDRIA"
@@ -585,5 +585,21 @@
   "TITLE_pampers premium extra care t": {
     "price": 328.65,
     "ts": 1796559720
+  },
+  "ASIN_B0HMNM9MRV": {
+    "price": 59.5,
+    "ts": 1796562125
+  },
+  "PROD_B0HMNM9MRV": {
+    "price": 59.5,
+    "ts": 1796562125
+  },
+  "IMG_31PaKSttbPL": {
+    "price": 59.5,
+    "ts": 1796562125
+  },
+  "TITLE_valley greens mushroom 200g": {
+    "price": 59.5,
+    "ts": 1796562125
   }
 }
